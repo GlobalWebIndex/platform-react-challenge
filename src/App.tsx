@@ -1,5 +1,5 @@
 import { JSX } from "react";
-import "./App.css";
+import styles from "./App.module.scss";
 
 function App(): JSX.Element {
   return <></>;
