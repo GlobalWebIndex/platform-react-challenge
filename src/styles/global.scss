@@ -1,0 +1,56 @@
+/* roboto-regular - greek_latin */
+@font-face {
+  font-display: swap;
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 400;
+  src: url("/fonts/roboto-v32-greek_latin-regular.woff2") format("woff2");
+}
+/* roboto-700 - greek_latin */
+@font-face {
+  font-display: swap;
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 700;
+  src: url("/fonts/roboto-v32-greek_latin-700.woff2") format("woff2");
+}
+
+:root {
+  --font-primary: Roboto, system-ui, Helvetica, Arial, sans-serif;
+  --line-height: 1.5;
+  --font-weight: 400;
+  --font-size-base: 1rem;
+
+  --text-color: black;
+  --background-color: #f0f0f0;
+}
+
+html {
+  font-size: var(--font-size-base);
+}
+
+body {
+  font-family: var(--font-primary);
+  line-height: var(--line-height);
+  font-weight: var(--font-weight);
+  font-size: var(--font-size-base);
+
+  color: var(--text-color);
+  background-color: var(--background-color);
+
+  padding: 0;
+  margin: 0;
+  position: relative;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Dark Mode Support */
+.dark-mode {
+  --text-color: white;
+  --background-color: #1a1a1a;
+}
