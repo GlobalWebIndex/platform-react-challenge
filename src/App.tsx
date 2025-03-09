@@ -1,8 +1,8 @@
 import { JSX } from "react";
 import styles from "./App.module.scss";
 
-function App(): JSX.Element {
-  return <></>;
-}
+const App = (): JSX.Element => {
+  return <div className={styles.App}>Hello, World!</div>;
+};
 
 export default App;
