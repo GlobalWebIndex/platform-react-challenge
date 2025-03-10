@@ -21,7 +21,7 @@ const MyModal = ({ closeModal, children }: MyModalProps): JSX.Element => {
         className={styles.modalContainer}
         onClick={(event) => event.stopPropagation()}
       >
-        jhjuhbuj{children}
+        {children}
       </div>
     </div>
   );
