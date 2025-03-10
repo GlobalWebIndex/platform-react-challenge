@@ -9,23 +9,29 @@ const defaultParams: Partial<ParamsType> = {
 interface IUseGetItems<T> {
   items: T[];
   isLoading: boolean;
-  setParams: (
+  setDynamicParams: (
     params:
       | Partial<ParamsType>
       | ((prevParams: Partial<ParamsType>) => Partial<ParamsType>)
   ) => void;
 }
 
-export function useGetItems<T>(path: string): IUseGetItems<T> {
+export function useGetItems<T>(
+  path: string,
+  params?: Partial<ParamsType>
+): IUseGetItems<T> {
   const [items, setItems] = useState<T[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [params, setParams] = useState<Partial<ParamsType>>(defaultParams);
+  const [dynamicParams, setDynamicParams] = useState<Partial<ParamsType>>({
+    ...defaultParams,
+    ...params
+  });
 
   useEffect(() => {
     const abortController = new AbortController();
 
     setIsLoading(true);
-    fetchItems<T>({ params, signal: abortController.signal, path })
+    fetchItems<T>({ dynamicParams, signal: abortController.signal, path })
       .then((response) => {
         setItems((prevItems) => [...prevItems, ...response]);
         setIsLoading(false);
@@ -35,11 +41,11 @@ export function useGetItems<T>(path: string): IUseGetItems<T> {
     return (): void => {
       abortController.abort();
     };
-  }, [params]);
+  }, [path, dynamicParams]);
 
   return {
     items,
     isLoading,
-    setParams
+    setDynamicParams
   };
 }
