@@ -11,7 +11,7 @@ const CatImageCard = ({ catImage }: { catImage: CatImage }): JSX.Element => {
         alt={catImage.id}
         aria-label={catImage.id}
         onError={handleNonValidImage}
-        className={styles.CatImageCard__image}
+        className={styles.image}
       />
     </div>
   );
