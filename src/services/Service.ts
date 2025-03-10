@@ -4,6 +4,8 @@ import { ServiceConfig } from "./ServiceConfig";
 export interface ParamsType {
   page: number;
   limit: number;
+  breed_id?: string;
+  include_breeds?: boolean;
 }
 
 export class Service<T> extends ServiceConfig {
@@ -35,6 +37,30 @@ export class Service<T> extends ServiceConfig {
       if (axios.isCancel(error)) {
         console.warn("Request was cancelled: ", error.message);
         return [];
+      } else {
+        console.error(error);
+        throw new Error(`Error fetching data:${(error as Error).message}`);
+      }
+    }
+  };
+
+  fetchEntityById = async ({
+    params = {},
+    signal
+  }: {
+    params: Partial<ParamsType>;
+    signal?: AbortSignal;
+  }): Promise<T> => {
+    try {
+      const response = await this._api.get<T>(this._path, {
+        params: { ...this._params, ...params },
+        signal
+      });
+      return response.data;
+    } catch (error) {
+      if (axios.isCancel(error)) {
+        console.warn("Request was cancelled: ", error.message);
+        return {} as T;
       } else {
         console.error(error);
         throw new Error(`Error fetching data:${(error as Error).message}`);
