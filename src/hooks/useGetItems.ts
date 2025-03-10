@@ -1,14 +1,13 @@
 import { useEffect, useState } from "react";
-import { CatImage } from "../models/CatImage";
-import { fetchCatImages } from "../services/fetchCatImages";
 import { ParamsType } from "../services/Service";
+import { fetchItems } from "../services/fetchItems";
 
 const defaultParams: Partial<ParamsType> = {
   page: 0
 };
 
-interface UseGetImages {
-  catImages: CatImage[];
+interface IUseGetItems<T> {
+  items: T[];
   isLoading: boolean;
   setParams: (
     params:
@@ -17,8 +16,8 @@ interface UseGetImages {
   ) => void;
 }
 
-export function useGetCatImages(): UseGetImages {
-  const [catImages, setCatImages] = useState<CatImage[]>([]);
+export function useGetItems<T>(): IUseGetItems<T> {
+  const [items, setItems] = useState<T[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [params, setParams] = useState<Partial<ParamsType>>(defaultParams);
 
@@ -26,9 +25,9 @@ export function useGetCatImages(): UseGetImages {
     const abortController = new AbortController();
 
     setIsLoading(true);
-    fetchCatImages({ params, signal: abortController.signal })
+    fetchItems<T>({ params, signal: abortController.signal })
       .then((response) => {
-        setCatImages((prevCatImages) => [...prevCatImages, ...response]);
+        setItems((prevItems) => [...prevItems, ...response]);
         setIsLoading(false);
       })
       .catch(() => setIsLoading(false));
@@ -39,7 +38,7 @@ export function useGetCatImages(): UseGetImages {
   }, [params]);
 
   return {
-    catImages,
+    items,
     isLoading,
     setParams
   };
