@@ -2,13 +2,13 @@ import { ParamsType, Service } from "./Service";
 
 interface FetchItemsProps {
   signal: AbortSignal;
-  params: Partial<ParamsType>;
+  dynamicParams: Partial<ParamsType>;
   path: string;
 }
 
 export async function fetchItems<T>({
   signal,
-  params,
+  dynamicParams: params,
   path
 }: FetchItemsProps): Promise<T[]> {
   const service = new Service<T>(path);
