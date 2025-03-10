@@ -1,3 +1,5 @@
+import { SyntheticEvent } from "react";
+
 /**
  * Function to handle the error when an image is not valid.
  * @param event The event that triggered the error.
@@ -5,7 +7,7 @@
  * @returns Void.
  */
 export function handleNonValidImage(
-  event: Event,
+  event: SyntheticEvent<HTMLImageElement>,
   imagePath = "default_placeholder.png"
 ): void {
   const target = event.target as HTMLImageElement;
