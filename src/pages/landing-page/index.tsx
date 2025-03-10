@@ -4,19 +4,28 @@ import { useGetCatImages } from "../../hooks/useGetCatImages";
 import CatImageCard from "../../components/CatImageCard";
 import { ParamsType } from "../../services/Service";
 import MyModal from "../../components/MyModal";
+import CatImageDetails from "../../components/CatImageDetails";
+import { CatImage } from "../../models/CatImage";
 
 const LandingPage = (): JSX.Element => {
   const { catImages, isLoading, setParams } = useGetCatImages();
-  const [showModal, setShowModal] = useState(true);
+
+  const [selectedCatImage, setSelectedCatImage] = useState<CatImage | null>(
+    null
+  );
 
   function closeModal(): void {
-    setShowModal(false);
+    setSelectedCatImage(null);
   }
   return (
     <main className={styles.LandingPage}>
       <section className={styles.catImages}>
         {catImages.map((catImage) => (
-          <CatImageCard key={catImage.id} catImage={catImage} />
+          <CatImageCard
+            key={catImage.id}
+            catImage={catImage}
+            setSelectedCatImage={setSelectedCatImage}
+          />
         ))}
         {isLoading && <p>Loading...</p>}
 
@@ -32,9 +41,9 @@ const LandingPage = (): JSX.Element => {
           Load More
         </button>
       </section>
-      {showModal && (
+      {selectedCatImage && (
         <MyModal closeModal={closeModal}>
-          <div>Modal</div>
+          <CatImageDetails catImage={selectedCatImage} />
         </MyModal>
       )}
     </main>
