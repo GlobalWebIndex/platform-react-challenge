@@ -1,4 +1,4 @@
-import { JSX, useState } from "react";
+import { JSX, useEffect, useState } from "react";
 import styles from "./index.module.scss";
 import CatImageCard from "../../components/CatImageCard";
 import { ParamsType } from "../../services/Service";
@@ -6,27 +6,38 @@ import MyModal from "../../components/MyModal";
 import CatImageDetails from "../../components/CatImageDetails";
 import { CatImage } from "../../models/CatImage";
 import { useGetItems } from "../../hooks/useGetItems";
+import { useNavigate, useParams } from "react-router-dom";
 
 const LandingPage = (): JSX.Element => {
-  const { items, isLoading, setParams } =
+  const { id } = useParams();
+  const navigate = useNavigate();
+
+  const { items, isLoading, setDynamicParams } =
     useGetItems<CatImage>("images/search");
 
-  const [selectedCatImage, setSelectedCatImage] = useState<CatImage | null>(
+  const [selectedCatImageId, setSelectedCatImageId] = useState<string | null>(
     null
   );
 
   function closeModal(): void {
-    setSelectedCatImage(null);
+    setSelectedCatImageId(null);
     document.body.classList.remove("noScroll");
+    navigate("/cat-images");
   }
+
+  useEffect(() => {
+    if (!id) return;
+    setSelectedCatImageId(id);
+  }, [id]);
+
   return (
     <main className={styles.LandingPage}>
       <section className={styles.catImages}>
-        {items.map((catImage) => (
+        {items.map((item) => (
           <CatImageCard
-            key={catImage.id}
-            catImage={catImage}
-            setSelectedCatImage={setSelectedCatImage}
+            key={item.id}
+            catImage={item}
+            setSelectedCatImageId={setSelectedCatImageId}
           />
         ))}
         {isLoading && <p>Loading...</p>}
@@ -34,7 +45,7 @@ const LandingPage = (): JSX.Element => {
         <button
           className={styles.loadMoreButton}
           onClick={() =>
-            setParams((prevParams: Partial<ParamsType>) => ({
+            setDynamicParams((prevParams: Partial<ParamsType>) => ({
               ...prevParams,
               page: (prevParams.page ?? 0) + 1
             }))
@@ -43,9 +54,9 @@ const LandingPage = (): JSX.Element => {
           Load More
         </button>
       </section>
-      {selectedCatImage && (
+      {selectedCatImageId && (
         <MyModal closeModal={closeModal}>
-          <CatImageDetails catImage={selectedCatImage} />
+          <CatImageDetails catImageId={selectedCatImageId} />
         </MyModal>
       )}
     </main>
