@@ -15,27 +15,22 @@ const LandingPage = (): JSX.Element => {
     <main className={styles.LandingPage}>
       <h2>Cat Browser</h2>
       <section className={styles.catImages}>
-        {isLoading ? (
-          <p>Loading...</p>
-        ) : (
-          <>
-            {catImages.map((catImage) => (
-              <CatImageCard key={catImage.id} catImage={catImage} />
-            ))}
+        {catImages.map((catImage) => (
+          <CatImageCard key={catImage.id} catImage={catImage} />
+        ))}
+        {isLoading && <p>Loading...</p>}
 
-            <button
-              className={styles.loadMoreButton}
-              onClick={() =>
-                setParams((prevParams: Partial<ParamsType>) => ({
-                  ...prevParams,
-                  limit: (prevParams.limit ?? defaultLimit) + defaultLimit
-                }))
-              }
-            >
-              Load More
-            </button>
-          </>
-        )}
+        <button
+          className={styles.loadMoreButton}
+          onClick={() =>
+            setParams((prevParams: Partial<ParamsType>) => ({
+              ...prevParams,
+              page: (prevParams.page ?? 0) + 1
+            }))
+          }
+        >
+          Load More
+        </button>
       </section>
     </main>
   );
