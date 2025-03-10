@@ -1,13 +1,13 @@
 
-import { Breed, CatItem } from "../types";
+import { Breed, CatItem } from "../../types";
 import { Modal } from "react-bootstrap";
-import { RootState } from "../redux/types";
+import { RootState } from "../../redux/types";
 import { connect } from "react-redux";
-import Grid from "./Grid";
+import Grid from "../Homepage/Grid";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { BreedsActionCreators } from "../pages/Breeds/ducks";
-import CONSTANTS from "../common/constants";
+import { BreedsActionCreators } from "../../pages/Breeds/ducks";
+import CONSTANTS from "../../common/constants";
 
 interface BreedModalProps {
     breedDetails: Breed | null;

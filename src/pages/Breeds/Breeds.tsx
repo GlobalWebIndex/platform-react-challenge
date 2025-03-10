@@ -3,9 +3,9 @@ import { Breed } from "../../types";
 import { useNavigate } from "react-router-dom";
 import { connect } from 'react-redux';
 import { RootState } from "../../redux/types";
-import BreedList from "../../components/BreedList";
+import BreedList from "../../components/Breeds/BreedList";
 import { BreedsActionCreators } from "./ducks";
-import BreedModal from "../../components/BreedModal";
+import BreedModal from "../../components/Breeds/BreedModal";
 
 const Breeds = (props: any) => {
   const navigate = useNavigate();

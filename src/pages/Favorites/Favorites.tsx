@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import Grid from "../../components/Grid";
+import Grid from "../../components/Homepage/Grid";
 import { CatItem } from "../../types";
 import { useNavigate } from "react-router-dom";
-import CModal from "../../components/CModal";
+import CModal from "../../components/Homepage/CModal";
 import { connect } from 'react-redux';
 import { RootState } from "../../redux/types";
 import { HomepageActionCreators } from "../Homepage/ducks";

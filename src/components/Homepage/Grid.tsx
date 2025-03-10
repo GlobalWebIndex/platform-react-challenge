@@ -1,5 +1,5 @@
 
-import { CatItem } from "../types";
+import { CatItem } from "../../types";
 import Card from "./Card";
 
 interface GridProps {

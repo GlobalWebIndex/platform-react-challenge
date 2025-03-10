@@ -1,7 +1,7 @@
 import ActionNames from './actionNames';
 
 function fetchRandomCatsRequested(limit: number, page: number) {
-  return <const>{
+  return {
     type: ActionNames.FETCH_RANDOM_CATS_REQUESTED,
     payload: {
       data: {
@@ -13,42 +13,42 @@ function fetchRandomCatsRequested(limit: number, page: number) {
 }
 
 function fetchRandomCatsSucceeded(data:any) {
-  return <const>{
+  return {
     type: ActionNames.FETCH_RANDOM_CATS_SUCCEEDED,
     payload: {data},
   };
 }
 
 function fetchRandomCatsFailed() {
-  return <const>{
+  return {
     type: ActionNames.FETCH_RANDOM_CATS_FAILED,
     payload:  {},
   };
 }
 
 function fetchSelectedCatDetailsRequested(catId: string) {
-  return <const>{
+  return {
     type: ActionNames.FETCH_SELECTED_CAT_DETAILS_REQUESTED,
     payload: {catId},
   };
 }
 
 function fetchSelectedCatDetailsSucceeded(data:any) {
-  return <const>{
+  return {
     type: ActionNames.FETCH_SELECTED_CAT_DETAILS_SUCCEEDED,
     payload: {data},
   };
 }
 
 function fetchSelectedCatDetailsFailed() {
-  return <const>{
+  return {
     type: ActionNames.FETCH_SELECTED_CAT_DETAILS_FAILED,
     payload:  {},
   };
 }
 
 function resetApiData(slice = 'all') {
-  return <const>{
+  return {
     type: ActionNames.COMMON_API_RESET_DATA,
     payload: {
       slice,

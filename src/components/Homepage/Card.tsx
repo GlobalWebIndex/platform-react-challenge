@@ -1,8 +1,8 @@
 import { useNavigate } from "react-router-dom";
-import { CatItem } from "../types";
-import { RootState } from "../redux/types";
+import { CatItem } from "../../types";
+import { RootState } from "../../redux/types";
 import { connect } from 'react-redux';
-import { FavoritesActionCreators } from "../pages/Favorites/ducks";
+import { FavoritesActionCreators } from "../../pages/Favorites/ducks";
 import { useEffect, useState } from "react";
 
 interface CatCardProps {

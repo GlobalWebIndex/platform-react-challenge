@@ -1,4 +1,4 @@
-import { Breed } from "../types";
+import { Breed } from "../../types";
 
 interface BreedCardProps {
   breed: Breed;

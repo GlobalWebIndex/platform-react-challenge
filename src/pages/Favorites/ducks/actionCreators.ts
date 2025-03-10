@@ -2,7 +2,7 @@ import { CatItem } from '../../../types';
 import ActionNames from './actionNames';
 
 function toggleToFavoritesRequested(cat: CatItem) {
-  return <const>{
+  return {
     type: ActionNames.TOOGLE_TO_FAVORITES_REQUESTED,
     payload: {
       data: {
@@ -13,14 +13,14 @@ function toggleToFavoritesRequested(cat: CatItem) {
 }
 
 function toogleToFavoritesSucceeded(data:any) {
-  return <const>{
+  return {
     type: ActionNames.TOOGLE_TO_FAVORITES_SUCCEEDED,
     payload: {data},
   };
 }
 
 function toogleToFavoritesFailed() {
-  return <const>{
+  return {
     type: ActionNames.TOOGLE_TO_FAVORITES_FAILED,
     payload:  {},
   };

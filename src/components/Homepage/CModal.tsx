@@ -1,10 +1,10 @@
 
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Breed, CatItem } from "../types";
+import { Breed, CatItem } from "../../types";
 import { Modal } from "react-bootstrap";
-import { RootState } from "../redux/types";
-import { FavoritesActionCreators } from "../pages/Favorites/ducks";
+import { RootState } from "../../redux/types";
+import { FavoritesActionCreators } from "../../pages/Favorites/ducks";
 import { connect } from "react-redux";
 
 interface CatModalProps {
