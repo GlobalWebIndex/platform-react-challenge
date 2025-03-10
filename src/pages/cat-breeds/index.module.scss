@@ -1,0 +1,9 @@
+.items {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: max-content;
+  justify-content: center;
+  button {
+    justify-self: center;
+  }
+}
