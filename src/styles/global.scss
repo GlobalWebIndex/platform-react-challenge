@@ -72,3 +72,7 @@ button:focus {
   outline: none;
   background-color: lightcoral;
 }
+
+.noScroll {
+  overflow: hidden;
+}
