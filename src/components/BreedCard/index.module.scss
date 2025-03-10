@@ -1,0 +1,15 @@
+.card {
+  border: 1px solid #ccc;
+  box-shadow: var(--box-shadow);
+  padding: 0.2rem 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+.card:hover {
+  scale: 1.05;
+  background-color: lightgray;
+}
+
+.name {
+  text-align: center;
+}
