@@ -1,13 +1,17 @@
 import { ParamsType, Service } from "./Service";
 
-export async function fetchItems<T>({
-  signal,
-  params
-}: {
+interface FetchItemsProps {
   signal: AbortSignal;
   params: Partial<ParamsType>;
-}): Promise<T[]> {
-  const service = new Service<T>("images/search");
+  path: string;
+}
+
+export async function fetchItems<T>({
+  signal,
+  params,
+  path
+}: FetchItemsProps): Promise<T[]> {
+  const service = new Service<T>(path);
 
   try {
     const response = await service.fetchEntities({ params, signal });
