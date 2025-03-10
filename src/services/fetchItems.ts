@@ -1,15 +1,14 @@
-import { CatImage } from "../models/CatImage";
 import { ParamsType, Service } from "./Service";
 
-const service = new Service<CatImage>("images/search");
-
-export async function fetchCatImages({
+export async function fetchItems<T>({
   signal,
   params
 }: {
   signal: AbortSignal;
   params: Partial<ParamsType>;
-}): Promise<CatImage[]> {
+}): Promise<T[]> {
+  const service = new Service<T>("images/search");
+
   try {
     const response = await service.fetchEntities({ params, signal });
     return response;
