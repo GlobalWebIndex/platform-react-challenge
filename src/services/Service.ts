@@ -1,7 +1,7 @@
 import axios from "axios";
 import { ServiceConfig } from "./ServiceConfig";
 
-interface ParamsType {
+export interface ParamsType {
   page: number;
   limit: number;
 }
