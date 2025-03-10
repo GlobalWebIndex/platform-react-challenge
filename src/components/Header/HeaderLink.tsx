@@ -7,6 +7,8 @@ interface NavLinkProps {
 }
 
 const HeaderLink = ({ to, icon, label }: NavLinkProps) => {
+    
+    //Check if link is active to show blue button
     const location = useLocation();
     const isActive = location.pathname === to;
 

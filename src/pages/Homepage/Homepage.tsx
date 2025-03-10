@@ -10,14 +10,18 @@ import { RootState } from "../../redux/types";
 const Homepage = (props: any) => {
   const navigate = useNavigate();
 
+  //Get data from store
   const { data: { randomCats = [], page = 1 } = {}, details = {} } = props;
 
+  //Modal state
   const [open, setOpen] = useState(false);
 
+  //Fetch 10 random cats from page 1
   useEffect(() => {
     props.fetchRandomCats(10, 1);
   }, []);
 
+  //Open modal if cat details exist
   useEffect(() => {
     if (Object.keys(details).length > 0) {
       setOpen(true);
@@ -34,16 +38,18 @@ const Homepage = (props: any) => {
     }
   }, []);
 
-
+  //Fetch 10 more random cats from the next page
   const handleLoadMore = () => {
     props.fetchRandomCats(10, page);
   };
 
+  //Fetch cat  details for a specific cat
   const handleClick = (cat: CatItem) => {
     props.fetchSelectedCatDetails(cat.id);
     navigate(`/?id=${cat.id}`, { replace: true });
   };
 
+  //Handle close modal and reset store from cat details
   const handleCloseModal = () => {
     setOpen(false);
     navigate("/", { replace: true });

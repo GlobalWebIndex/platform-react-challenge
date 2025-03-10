@@ -15,8 +15,10 @@ interface CatCardProps {
 const Card: React.FC<CatCardProps> = ({ cat, onClick, toogleToFavorites, favorites }) => {
   const navigate = useNavigate();
 
+  //Modal favorite state
   const [isFavorite, setIsFavorite] = useState(false);
 
+  //Hanfle cat click
   const handleClick = () => {
     if (onClick) {
       onClick();
@@ -25,10 +27,12 @@ const Card: React.FC<CatCardProps> = ({ cat, onClick, toogleToFavorites, favorit
     }
   };
 
+  //Hanfle favorite click
   const handleFavoriteClick = (cat: CatItem) => {
     toogleToFavorites(cat);
   };
 
+  //Check if cat is favorite to show favorite red icon
   useEffect(() => {
     if (favorites?.some((c: CatItem) => c.id === cat.id)) {
       setIsFavorite(true);

@@ -11,8 +11,10 @@ interface GridProps {
 }
 
 const Grid = ({ cats, showLoadMore = false, onLoadMore, onCatClick }: GridProps) => {
+  // Responsive grid columns
   const [columns, setColumns] = useState(4);
 
+  // Adjust grid columns based on screen size
   useEffect(() => {
     const handleResize = () => {
       const width = window.innerWidth;

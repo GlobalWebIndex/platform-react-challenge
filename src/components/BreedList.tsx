@@ -1,5 +1,4 @@
 import { Breed } from "../types";
-import { useNavigate } from "react-router-dom";
 import BreedListItem from "./BreedListItem";
 
 interface BreedCardProps {
@@ -8,7 +7,6 @@ interface BreedCardProps {
 }
 
 const BreedList = ({ breeds, onBreedClick }: BreedCardProps) => {
-  const navigate = useNavigate();
 
   return (
     <div className="container mt-4">

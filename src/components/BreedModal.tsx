@@ -18,17 +18,19 @@ interface BreedModalProps {
     data?: any
 }
 const BreedModal = ({ breedDetails, open, setOpen, fetchRelatedCatsRequested = () => { }, ...props }: BreedModalProps) => {
-
     const navigate = useNavigate();
 
+    //Get data from store
     const { data: { list = [] } = {} } = props;
 
+    //Fetch related cats if breed details exist
     useEffect(() => {
         if (breedDetails?.status === CONSTANTS.RESPONSE_STATUS.SUCCESS) {
             fetchRelatedCatsRequested(breedDetails?.id!);
         }
     }, [breedDetails]);
 
+    //Handle cat click to navigate to the homepage in order to show the details
     const handleClick = (cat: CatItem) => {
         navigate(`/?id=${cat.id}`, { replace: true });
     };

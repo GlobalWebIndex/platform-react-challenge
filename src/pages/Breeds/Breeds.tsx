@@ -11,25 +11,31 @@ import BreedModal from "../../components/BreedModal";
 const Breeds = (props: any) => {
   const navigate = useNavigate();
 
+  //Get data from store
   const { data: { list = []} = {}, details = {} } = props;
 
+  //Modal state
   const [open, setOpen] = useState(false);
 
+  //Fetch all breeds
   useEffect(() => {
     props.fetchAllBreedsRequested();
   }, []);
 
+  //Open modal if breed details exist
   useEffect(() => {
     if (Object.keys(details).length > 0) {
       setOpen(true);
     }
   }, [details]);
 
+  //Fetch breed details for a specific id
   const handleClick = (breed: Breed) => {
     props.fetchSelectedBreedDetails(breed.id);
     navigate(`/breeds/?id=${breed.id}`, { replace: true });
   };
 
+  //Handle close modal and reset store from breed details and related cats
   const handleCloseModal = () => {
     setOpen(false);
     navigate("/breeds", { replace: true });

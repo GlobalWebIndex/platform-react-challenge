@@ -10,21 +10,26 @@ import { HomepageActionCreators } from "../Homepage/ducks";
 const Favorites = (props: any) => {
   const navigate = useNavigate();
 
+  //Get favorites from store
   const { favorites = [], details = {} } = props;
 
+  //Modal state
   const [open, setOpen] = useState(false);
 
+  //Open modal if cat details exist
   useEffect(() => {
     if (details) {
       setOpen(true);
     }
   }, [details]);
 
+  //Fetch cat details for a specific cat
   const handleClick = (cat: CatItem) => {
     props.fetchSelectedCatDetails(cat.id);
     navigate(`/favorites/?id=${cat.id}`, { replace: true });
   };
 
+  //Handle close modal and reset store from cat details
   const handleCloseModal = () => {
     setOpen(false);
     navigate("/favorites", { replace: true });

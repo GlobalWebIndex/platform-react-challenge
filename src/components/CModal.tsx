@@ -17,28 +17,31 @@ interface CatModalProps {
 
 const CModal = ({ catDetails, open, setOpen, toogleToFavorites, favorites }: CatModalProps) => {
 
-      const [isFavorite, setIsFavorite] = useState(false);
-    
-      const handleFavoriteClick = (cat: CatItem) => {
-        toogleToFavorites(cat);
-      };
-    
-      useEffect(() => {
-        if (favorites?.some((c: CatItem) => c.id === catDetails?.id)) {
-          setIsFavorite(true);
-        }else{
-          setIsFavorite(false);
-        }
-      }, [favorites, catDetails]);
+    //Modal favorite state
+    const [isFavorite, setIsFavorite] = useState(false);
 
+    //Hanfle favorite click
+    const handleFavoriteClick = (cat: CatItem) => {
+        toogleToFavorites(cat);
+    };
+
+    //Check if cat is favorite to show favorite red icon
+    useEffect(() => {
+        if (favorites?.some((c: CatItem) => c.id === catDetails?.id)) {
+            setIsFavorite(true);
+        } else {
+            setIsFavorite(false);
+        }
+    }, [favorites, catDetails]);
+
+    //Handle share btn
     const handleShare = () => {
         if (!catDetails?.id) return;
         navigator.clipboard.writeText(window.location.href.replace('favorites/', '')); //replace favorites path if exist
     };
 
-
+    //Fallback if no cat details
     if (!catDetails?.id) return null;
-
 
     return (
         <Modal show={open} onHide={() => setOpen(false)} size="xl" centered>
