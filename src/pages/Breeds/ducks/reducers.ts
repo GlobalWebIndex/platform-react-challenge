@@ -2,7 +2,6 @@ import { combineReducers } from 'redux';
 import CONSTANTS from '../../../common/constants';
 
 import ActionNames from './actionNames';
-import { CatItem } from '../../../types';
 
 const AllBreedsInitialState = {
   list: [],

@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
-import { Breed, CatItem } from "../../types";
+import { Breed } from "../../types";
 import { useNavigate } from "react-router-dom";
-import CModal from "../../components/CModal";
 import { connect } from 'react-redux';
 import { RootState } from "../../redux/types";
 import BreedList from "../../components/BreedList";
@@ -42,8 +41,6 @@ const Breeds = (props: any) => {
     props.resetApiData("breedDetails");
     props.resetApiData("relatedCats");
   };
-
-
 
   return (
     <div className="container py-5">

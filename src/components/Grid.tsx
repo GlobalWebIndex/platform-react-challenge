@@ -1,5 +1,4 @@
 
-import { useEffect, useState } from "react";
 import { CatItem } from "../types";
 import Card from "./Card";
 
@@ -11,31 +10,6 @@ interface GridProps {
 }
 
 const Grid = ({ cats, showLoadMore = false, onLoadMore, onCatClick }: GridProps) => {
-  // Responsive grid columns
-  const [columns, setColumns] = useState(4);
-
-  // Adjust grid columns based on screen size
-  useEffect(() => {
-    const handleResize = () => {
-      const width = window.innerWidth;
-      if (width < 576) {
-        setColumns(1);
-      } else if (width < 768) {
-        setColumns(2);
-      } else if (width < 992) {
-        setColumns(3);
-      } else {
-        setColumns(4);
-      }
-    };
-
-    handleResize();
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
 
   return (
     <div className="mb-4">

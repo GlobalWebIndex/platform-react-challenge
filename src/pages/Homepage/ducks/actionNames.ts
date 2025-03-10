@@ -1,4 +1,4 @@
-const PREFIX = 'features/overview';
+const PREFIX = 'features/homepage';
 
 const ActionNames = {
   FETCH_RANDOM_CATS_REQUESTED: `${PREFIX}/random_cats/requested`,

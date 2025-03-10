@@ -4,9 +4,8 @@ import { Modal } from "react-bootstrap";
 import { RootState } from "../redux/types";
 import { connect } from "react-redux";
 import Grid from "./Grid";
-import { HomepageActionCreators } from "../pages/Homepage/ducks";
 import { useEffect } from "react";
-import { data, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { BreedsActionCreators } from "../pages/Breeds/ducks";
 import CONSTANTS from "../common/constants";
 
