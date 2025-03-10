@@ -28,7 +28,7 @@ const Favorites = (props: any) => {
   const handleCloseModal = () => {
     setOpen(false);
     navigate("/favorites", { replace: true });
-    props.resetCatDetails("catDetails");
+    props.resetApiData("catDetails");
   };
 
   return (
@@ -60,7 +60,7 @@ const Favorites = (props: any) => {
 const mapDispatchToProps: any = (dispatch: any) => {
   return {
     fetchSelectedCatDetails: (catId: string) => dispatch(HomepageActionCreators.fetchSelectedCatDetailsRequested(catId)),
-    resetCatDetails: (slice: string) => dispatch(HomepageActionCreators.resetApiData(slice))
+    resetApiData: (slice: string) => dispatch(HomepageActionCreators.resetApiData(slice))
   };
 };
 

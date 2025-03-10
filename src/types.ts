@@ -23,4 +23,5 @@ export interface Breed {
     id: string;
     url: string;
   };
+  status: string;
 }

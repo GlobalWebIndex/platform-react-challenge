@@ -33,7 +33,8 @@ const Breeds = (props: any) => {
   const handleCloseModal = () => {
     setOpen(false);
     navigate("/breeds", { replace: true });
-    props.resetCatDetails("breedDetails");
+    props.resetApiData("breedDetails");
+    props.resetApiData("relatedCats");
   };
 
 
@@ -56,8 +57,7 @@ const Breeds = (props: any) => {
         <BreedModal
           breedDetails={details}
           open={open}
-          setOpen={handleCloseModal}
-        />
+          setOpen={handleCloseModal}       />
       </div>
     </div>
   );
@@ -67,7 +67,7 @@ const mapDispatchToProps: any = (dispatch: any) => {
   return {
     fetchAllBreedsRequested: () => dispatch(BreedsActionCreators.fetchAllBreedsRequested()),
     fetchSelectedBreedDetails: (breedId: string) => dispatch(BreedsActionCreators.fetchSelectedBreedDetailsRequested(breedId)),
-    resetCatDetails: (slice: string) => dispatch(BreedsActionCreators.resetApiData(slice))
+    resetApiData: (slice: string) => dispatch(BreedsActionCreators.resetApiData(slice))
   };
 };
 

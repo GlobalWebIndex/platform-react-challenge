@@ -44,6 +44,26 @@ function fetchSelectedBreedDetailsFailed() {
   };
 }
 
+function fetchRelatedCatsRequested(breedId: string) {
+  return <const>{
+    type: ActionNames.FETCH_RELATED_CATS_REQUESTED,
+    payload: {breedId},
+  };
+}
+
+function fetchRelatedCatsSucceeded(data:any) {
+  return <const>{
+    type: ActionNames.FETCH_RELATED_CATS_SUCCEEDED,
+    payload: {data},
+  };
+}
+
+function fetchRelatedCatsFailed() {
+  return <const>{
+    type: ActionNames.FETCH_RELATED_CATS_FAILED,
+    payload:  {},
+  };
+}
 
 function resetApiData(slice = 'all') {
   return <const>{
@@ -63,6 +83,10 @@ export default {
   fetchSelectedBreedDetailsRequested,
   fetchSelectedBreedDetailsSucceeded,
   fetchSelectedBreedDetailsFailed,
+
+  fetchRelatedCatsRequested,
+  fetchRelatedCatsSucceeded,
+  fetchRelatedCatsFailed,
 
   resetApiData
 };

@@ -37,7 +37,7 @@ const Homepage = (props: any) => {
   const handleCloseModal = () => {
     setOpen(false);
     navigate("/", { replace: true });
-    props.resetCatDetails("catDetails");
+    props.resetApiData("catDetails");
   };
 
   return (
@@ -71,7 +71,7 @@ const mapDispatchToProps: any = (dispatch: any) => {
   return {
     fetchRandomCats: (limit: number, page: number) => dispatch(HomepageActionCreators.fetchRandomCatsRequested(limit, page)),
     fetchSelectedCatDetails: (catId: string) => dispatch(HomepageActionCreators.fetchSelectedCatDetailsRequested(catId)),
-    resetCatDetails: (slice: string) => dispatch(HomepageActionCreators.resetApiData(slice))
+    resetApiData: (slice: string) => dispatch(HomepageActionCreators.resetApiData(slice))
   };
 };
 

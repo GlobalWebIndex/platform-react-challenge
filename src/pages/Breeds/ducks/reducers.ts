@@ -76,9 +76,58 @@ function BreedDetailsReducer(
   }
 }
 
+const IRelatedCatsInitialState = {
+  list: [],
+  status: ''
+};
+
+function BreedRelatedCatsReducer(
+  state = IRelatedCatsInitialState,
+  action: any
+) {
+  switch (action.type) {
+    case ActionNames.FETCH_RELATED_CATS_REQUESTED: {
+      return {
+        ...state,
+        status: CONSTANTS.RESPONSE_STATUS.PENDING,
+      };
+    }
+
+    case ActionNames.FETCH_RELATED_CATS_SUCCEEDED: {
+      return {
+        list: [...state.list, ...action.payload.data],
+        status: CONSTANTS.RESPONSE_STATUS.SUCCESS,
+      };
+    }
+
+    case ActionNames.FETCH_RELATED_CATS_FAILED: {
+      return {
+        ...action.payload.data,
+        status: CONSTANTS.RESPONSE_STATUS.FAILURE,
+      };
+    }
+
+    case ActionNames.COMMON_API_RESET_DATA: {
+      const slice = action.payload.slice;
+      if (slice === 'relatedCats' || slice === 'all') {
+        return {
+          list: [],
+          status: '',
+        };
+      }
+
+      return state;
+    }
+
+    default:
+      return state;
+  }
+}
+
 const BreedsReducer = combineReducers({
   list: FetchAllBreeds,
-  details: BreedDetailsReducer
+  details: BreedDetailsReducer,
+  relatedCats: BreedRelatedCatsReducer
 });
 
 export default BreedsReducer;

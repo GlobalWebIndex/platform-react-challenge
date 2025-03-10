@@ -4,18 +4,38 @@ import { Modal } from "react-bootstrap";
 import { RootState } from "../redux/types";
 import { connect } from "react-redux";
 import Grid from "./Grid";
+import { HomepageActionCreators } from "../pages/Homepage/ducks";
+import { useEffect } from "react";
+import { data, useNavigate } from "react-router-dom";
+import { BreedsActionCreators } from "../pages/Breeds/ducks";
+import CONSTANTS from "../common/constants";
 
 interface BreedModalProps {
     breedDetails: Breed | null;
     open: boolean;
     setOpen: (open: boolean) => void;
+    fetchRelatedCatsRequested?: (breedId: string) => void,
+    data?: any
 }
+const BreedModal = ({ breedDetails, open, setOpen, fetchRelatedCatsRequested = () => { }, ...props }: BreedModalProps) => {
 
-const BreedModal = ({ breedDetails, open, setOpen }: BreedModalProps) => {
+    const navigate = useNavigate();
+
+    const { data: { list = [] } = {} } = props;
+
+    useEffect(() => {
+        if (breedDetails?.status === CONSTANTS.RESPONSE_STATUS.SUCCESS) {
+            fetchRelatedCatsRequested(breedDetails?.id!);
+        }
+    }, [breedDetails]);
+
+    const handleClick = (cat: CatItem) => {
+        navigate(`/?id=${cat.id}`, { replace: true });
+    };
 
     return (
         <Modal show={open} onHide={() => setOpen(false)} size="xl" centered>
-            <div className="modal-content p-4 rounded-xl" style={{ maxHeight: '90vh' }}>
+            <div className="modal-content p-4 rounded-xl" style={{ maxHeight: '90vh', overflow: 'overlay' }}>
                 <div className="modal-header border-0 p-0">
                     <h5 className="modal-title sr-only" id="breed-modal-title">
                         {breedDetails ? breedDetails.name : 'Breed Details'}
@@ -62,7 +82,11 @@ const BreedModal = ({ breedDetails, open, setOpen }: BreedModalProps) => {
 
                             <div className="border-top pt-4">
                                 <h3 className="h5 mb-3">{breedDetails.name} Images</h3>
-
+                                <Grid
+                                    cats={list}
+                                    onCatClick={handleClick}
+                                    showLoadMore={false}
+                                />
                             </div>
                         </div>
                     ) : (
@@ -77,12 +101,12 @@ const BreedModal = ({ breedDetails, open, setOpen }: BreedModalProps) => {
 };
 
 const mapDispatchToProps = (dispatch: any) => ({
-
+    fetchRelatedCatsRequested: (breedId: string) => dispatch(BreedsActionCreators.fetchRelatedCatsRequested(breedId)),
 });
 
 export const mapStateToProps = (state: RootState) => {
     return {
-
+        data: state.data?.breeds?.relatedCats,
     };
 };
 
