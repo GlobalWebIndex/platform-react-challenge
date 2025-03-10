@@ -16,6 +16,7 @@ const LandingPage = (): JSX.Element => {
 
   function closeModal(): void {
     setSelectedCatImage(null);
+    document.body.classList.remove("noScroll");
   }
   return (
     <main className={styles.LandingPage}>
