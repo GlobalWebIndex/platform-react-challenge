@@ -4,7 +4,7 @@
   font-family: "Roboto";
   font-style: normal;
   font-weight: 400;
-  src: url("/fonts/roboto-v32-greek_latin-regular.woff2") format("woff2");
+  src: url("./fonts/roboto-v32-greek_latin-regular.woff2") format("woff2");
 }
 /* roboto-700 - greek_latin */
 @font-face {
@@ -12,7 +12,7 @@
   font-family: "Roboto";
   font-style: normal;
   font-weight: 700;
-  src: url("/fonts/roboto-v32-greek_latin-700.woff2") format("woff2");
+  src: url("./fonts/roboto-v32-greek_latin-700.woff2") format("woff2");
 }
 
 :root {
@@ -28,11 +28,9 @@
   --box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.75);
 }
 
-html {
-  font-size: var(--font-size-base);
-}
-
-body {
+html,
+body,
+#app {
   font-family: var(--font-primary);
   line-height: var(--line-height);
   font-weight: var(--font-weight);
@@ -41,9 +39,9 @@ body {
   color: var(--text-color);
   background-color: var(--background-color);
 
-  padding: 0;
   margin: 0;
-  position: relative;
+  padding: 0;
+  height: 100vh;
 }
 
 *,
@@ -70,7 +68,7 @@ button {
 }
 
 button:hover,
-:focus {
+button:focus {
   outline: none;
   background-color: lightcoral;
 }
