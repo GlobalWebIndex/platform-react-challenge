@@ -1,19 +1,19 @@
-import { JSX } from "react";
+import { JSX, useState } from "react";
 import styles from "./index.module.scss";
 import { useGetCatImages } from "../../hooks/useGetCatImages";
 import CatImageCard from "../../components/CatImageCard";
 import { ParamsType } from "../../services/Service";
-
-const defaultLimit = 10;
+import MyModal from "../../components/MyModal";
 
 const LandingPage = (): JSX.Element => {
   const { catImages, isLoading, setParams } = useGetCatImages();
+  const [showModal, setShowModal] = useState(true);
 
-  console.log("catImages: ", catImages);
-  console.log("isLoading: ", isLoading);
+  function closeModal(): void {
+    setShowModal(false);
+  }
   return (
     <main className={styles.LandingPage}>
-      <h2>Cat Browser</h2>
       <section className={styles.catImages}>
         {catImages.map((catImage) => (
           <CatImageCard key={catImage.id} catImage={catImage} />
@@ -32,6 +32,11 @@ const LandingPage = (): JSX.Element => {
           Load More
         </button>
       </section>
+      {showModal && (
+        <MyModal closeModal={closeModal}>
+          <div>Modal</div>
+        </MyModal>
+      )}
     </main>
   );
 };
