@@ -1,0 +1,13 @@
+.CatImageCard {
+  border: 1px solid black;
+  width: 100%;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.CatImageCard__image {
+  width: 100%;
+  height: 4vh;
+  object-fit: cover;
+  // margin-bottom: 1rem;
+}
