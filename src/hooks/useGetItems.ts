@@ -16,7 +16,7 @@ interface IUseGetItems<T> {
   ) => void;
 }
 
-export function useGetItems<T>(): IUseGetItems<T> {
+export function useGetItems<T>(path: string): IUseGetItems<T> {
   const [items, setItems] = useState<T[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [params, setParams] = useState<Partial<ParamsType>>(defaultParams);
@@ -25,7 +25,7 @@ export function useGetItems<T>(): IUseGetItems<T> {
     const abortController = new AbortController();
 
     setIsLoading(true);
-    fetchItems<T>({ params, signal: abortController.signal })
+    fetchItems<T>({ params, signal: abortController.signal, path })
       .then((response) => {
         setItems((prevItems) => [...prevItems, ...response]);
         setIsLoading(false);

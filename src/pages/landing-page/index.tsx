@@ -1,14 +1,15 @@
 import { JSX, useState } from "react";
 import styles from "./index.module.scss";
-import { useGetCatImages } from "../../hooks/useGetCatImages";
 import CatImageCard from "../../components/CatImageCard";
 import { ParamsType } from "../../services/Service";
 import MyModal from "../../components/MyModal";
 import CatImageDetails from "../../components/CatImageDetails";
 import { CatImage } from "../../models/CatImage";
+import { useGetItems } from "../../hooks/useGetItems";
 
 const LandingPage = (): JSX.Element => {
-  const { catImages, isLoading, setParams } = useGetCatImages();
+  const { items, isLoading, setParams } =
+    useGetItems<CatImage>("images/search");
 
   const [selectedCatImage, setSelectedCatImage] = useState<CatImage | null>(
     null
@@ -21,7 +22,7 @@ const LandingPage = (): JSX.Element => {
   return (
     <main className={styles.LandingPage}>
       <section className={styles.catImages}>
-        {catImages.map((catImage) => (
+        {items.map((catImage) => (
           <CatImageCard
             key={catImage.id}
             catImage={catImage}
