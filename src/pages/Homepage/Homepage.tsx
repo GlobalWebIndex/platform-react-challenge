@@ -10,7 +10,7 @@ import { RootState } from "../../redux/types";
 const Homepage = (props: any) => {
   const navigate = useNavigate();
 
-  const { data: { randomCats = [], page = 1} = {}, details = {} } = props;
+  const { data: { randomCats = [], page = 1 } = {}, details = {} } = props;
 
   const [open, setOpen] = useState(false);
 
@@ -23,6 +23,16 @@ const Homepage = (props: any) => {
       setOpen(true);
     }
   }, [details]);
+
+  // Check if the id parameter exists
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const catId = params.get('id');
+    if (catId) {
+      props.fetchSelectedCatDetails(catId);
+      navigate(`/?id=${catId}`, { replace: true });
+    }
+  }, []);
 
 
   const handleLoadMore = () => {
