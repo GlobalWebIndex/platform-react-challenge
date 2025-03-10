@@ -4,7 +4,7 @@ import { fetchCatImages } from "../services/fetchCatImages";
 import { ParamsType } from "../services/Service";
 
 const defaultParams: Partial<ParamsType> = {
-  limit: 10
+  page: 0
 };
 
 interface UseGetImages {
@@ -28,7 +28,7 @@ export function useGetCatImages(): UseGetImages {
     setIsLoading(true);
     fetchCatImages({ params, signal: abortController.signal })
       .then((response) => {
-        setCatImages(response);
+        setCatImages((prevCatImages) => [...prevCatImages, ...response]);
         setIsLoading(false);
       })
       .catch(() => setIsLoading(false));
