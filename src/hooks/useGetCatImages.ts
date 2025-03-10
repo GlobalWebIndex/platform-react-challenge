@@ -3,14 +3,18 @@ import { CatImage } from "../models/CatImage";
 import { fetchCatImages } from "../services/fetchCatImages";
 import { ParamsType } from "../services/Service";
 
-const defaultParams = {
-  page: 0
+const defaultParams: Partial<ParamsType> = {
+  limit: 10
 };
 
 interface UseGetImages {
   catImages: CatImage[];
   isLoading: boolean;
-  setParams: (params: Partial<ParamsType>) => void;
+  setParams: (
+    params:
+      | Partial<ParamsType>
+      | ((prevParams: Partial<ParamsType>) => Partial<ParamsType>)
+  ) => void;
 }
 
 export function useGetCatImages(): UseGetImages {
