@@ -2,30 +2,35 @@ import { useState } from "react";
 import { ParamsType } from "../services/Service";
 import { postItem } from "../services/postItem";
 
-interface IUsePostItem<T> {
-  response: T | null;
+interface IUsePostItem<T, R> {
   isPending: boolean;
-  saveItem: (body: T) => Promise<void>;
+  saveItem: (body: T) => Promise<R>;
 }
-export function usePostItem<T>(
+export function usePostItem<T, R>(
   path: string,
   params?: Partial<ParamsType>
-): IUsePostItem<T> {
+): IUsePostItem<T, R> {
   const [isPending, setIsPending] = useState(false);
-  const [response, setResponse] = useState<T | null>(null);
 
   const abortController = new AbortController();
-  async function saveItem(body: T): Promise<void> {
+  async function saveItem(body: T): Promise<R> {
     setIsPending(true);
-    postItem<T>({ params, signal: abortController.signal, path, body })
-      .then((response) => {
-        setIsPending(false);
-        setResponse(response);
-      })
-      .catch(() => setIsPending(false));
+    try {
+      const response = await postItem<T, R>({
+        params,
+        signal: abortController.signal,
+        path,
+        body
+      });
+      setIsPending(false);
+      return response;
+    } catch (error) {
+      setIsPending(false);
+      throw error;
+    }
   }
+
   return {
-    response,
     isPending,
     saveItem
   };
