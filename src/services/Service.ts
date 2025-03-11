@@ -10,7 +10,7 @@ export interface ParamsType {
   order?: "ASC" | "DESC" | "RANDOM";
 }
 
-export class Service<T> extends ServiceConfig {
+export class Service<T = unknown> extends ServiceConfig {
   private readonly _path: string;
   private _params: ParamsType = {
     page: 0,
@@ -75,7 +75,7 @@ export class Service<T> extends ServiceConfig {
     body,
     signal
   }: {
-    params: Partial<ParamsType>;
+    params?: Partial<ParamsType>;
     body?: T;
     signal?: AbortSignal;
   }): Promise<T> => {
@@ -89,6 +89,25 @@ export class Service<T> extends ServiceConfig {
       if (axios.isCancel(error)) {
         console.warn("Request was cancelled: ", error.message);
         return {} as T;
+      } else {
+        console.error(error);
+        throw new Error(`Error fetching data:${(error as Error).message}`);
+      }
+    }
+  };
+
+  deleteEntity = async ({
+    signal
+  }: {
+    signal?: AbortSignal;
+  }): Promise<void> => {
+    try {
+      await this._api.delete(this._path, {
+        signal
+      });
+    } catch (error) {
+      if (axios.isCancel(error)) {
+        console.warn("Request was cancelled: ", error.message);
       } else {
         console.error(error);
         throw new Error(`Error fetching data:${(error as Error).message}`);
