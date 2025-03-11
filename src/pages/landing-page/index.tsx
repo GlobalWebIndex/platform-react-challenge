@@ -25,6 +25,12 @@ const LandingPage = (): JSX.Element => {
     navigate("/cat-images");
   }
 
+  function openModal(catImageId: string): void {
+    setSelectedCatImageId(catImageId);
+    document.body.classList.add("noScroll");
+    navigate(`/cat-images/${catImageId}`);
+  }
+
   useEffect(() => {
     if (!id) return;
     setSelectedCatImageId(id);
@@ -37,7 +43,7 @@ const LandingPage = (): JSX.Element => {
           <CatImageCard
             key={item.id}
             catImage={item}
-            setSelectedCatImageId={setSelectedCatImageId}
+            onClickFunction={() => openModal(item.id)}
           />
         ))}
         {isLoading && <p>Loading...</p>}

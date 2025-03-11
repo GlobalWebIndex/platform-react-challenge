@@ -2,23 +2,14 @@ import { JSX } from "react";
 import styles from "./index.module.scss";
 import { CatImage } from "../../models/CatImage";
 import { handleNonValidImage } from "../../utils/helpers";
-import { useNavigate } from "react-router-dom";
 
 const CatImageCard = ({
   catImage,
-  setSelectedCatImageId
+  onClickFunction
 }: {
   catImage: CatImage;
-  setSelectedCatImageId: (id: string) => void;
+  onClickFunction: () => void;
 }): JSX.Element => {
-  const navigate = useNavigate();
-
-  function openModal(): void {
-    setSelectedCatImageId(catImage.id);
-    document.body.classList.add("noScroll");
-    navigate(`/cat-images/${catImage.id}`);
-  }
-
   return (
     <div className={styles.CatImageCard}>
       <img
@@ -27,7 +18,7 @@ const CatImageCard = ({
         aria-label={catImage.id}
         onError={handleNonValidImage}
         className={styles.image}
-        onClick={openModal}
+        onClick={onClickFunction}
         loading="lazy"
       />
     </div>
