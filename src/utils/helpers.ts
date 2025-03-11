@@ -14,3 +14,7 @@ export function handleNonValidImage(
   target.onerror = null;
   target.src = imagePath;
 }
+
+export function getUserId(): string {
+  return import.meta.env.VITE_CAT_SUB_ID || "";
+}
