@@ -16,6 +16,7 @@ const ImagesList = ({ breed }: { breed: Breed }): JSX.Element => {
       {breed.name}
       {items.map((item) => (
         <img
+          key={item.id}
           src={item.url}
           alt={item.id}
           aria-label={item.id}
