@@ -3,7 +3,8 @@ import { ParamsType } from "../services/Service";
 import { fetchItems } from "../services/fetchItems";
 
 const defaultParams: Partial<ParamsType> = {
-  page: 0
+  page: 0,
+  order: "ASC"
 };
 
 interface IUseGetItems<T> {
@@ -14,20 +15,24 @@ interface IUseGetItems<T> {
       | Partial<ParamsType>
       | ((prevParams: Partial<ParamsType>) => Partial<ParamsType>)
   ) => void;
+  setPath: (path: string) => void;
 }
 
 export function useGetItems<T>(
-  path: string,
+  initialPath?: string,
   params?: Partial<ParamsType>
 ): IUseGetItems<T> {
   const [items, setItems] = useState<T[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [path, setPath] = useState(initialPath);
   const [dynamicParams, setDynamicParams] = useState<Partial<ParamsType>>({
     ...defaultParams,
     ...params
   });
 
   useEffect(() => {
+    if (!path) return;
+
     const abortController = new AbortController();
 
     setIsLoading(true);
@@ -46,6 +51,7 @@ export function useGetItems<T>(
   return {
     items,
     isLoading,
-    setDynamicParams
+    setDynamicParams,
+    setPath
   };
 }
