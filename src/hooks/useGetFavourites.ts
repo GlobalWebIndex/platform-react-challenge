@@ -20,7 +20,7 @@ export function useGetFavourites(): void {
   useEffect(() => {
     if (!isLoading && items.length) {
       if (setFavourites) {
-        setFavourites(items.map((item) => item?.image_id));
+        setFavourites(items.map((item) => item));
       }
     }
   }, [items, isLoading, setFavourites]);

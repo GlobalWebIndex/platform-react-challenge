@@ -9,11 +9,11 @@ interface HandleFavorite {
 export function useHandleDeleteFavorite(catImageId: string): HandleFavorite {
   const { favourites, setFavourites } = useFavouritesContext();
   console.log("favourites: ", favourites);
-  const favouriteId = favourites.find(
+  const favourite = favourites.find(
     (favourite) => favourite.image_id === catImageId
   );
   const { isPending, handleDeleteItem } = useDeleteItem(
-    `favourites/${favouriteId}`
+    `favourites/${favourite?.id}`
   );
 
   async function handleDeleteFavourite(): Promise<void> {
