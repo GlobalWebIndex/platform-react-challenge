@@ -4,10 +4,15 @@ import { handleNonValidImage } from "../../utils/helpers";
 import styles from "./index.module.scss";
 import { useGetById } from "../../hooks/useGetById";
 import { Link } from "react-router-dom";
-import { useHandleFavorite } from "../../hooks/useHandleFavorite";
+import { useHandleAddFavorite } from "../../hooks/useHandleAddFavorite";
+import { useHandleDeleteFavorite } from "../../hooks/useHandleDeleteFavorite";
 
-function getIconAndLoading(isFavourite: boolean, isPending: boolean): string {
-  if (isPending) {
+function getIconAndLoading(
+  isFavourite: boolean,
+  isPending: boolean,
+  isDeleting: boolean
+): string {
+  if (isPending || isDeleting) {
     return "/icons/loading.svg";
   }
   return isFavourite ? "/icons/heart-filled.svg" : "/icons/heart-empty.svg";
@@ -18,8 +23,20 @@ const CatImageDetails = ({
   catImageId: string;
 }): JSX.Element => {
   const { item, isLoading } = useGetById<CatImage>(`images/${catImageId}`);
+
   const { isFavourite, isPending, handleAddFavourite } =
-    useHandleFavorite(catImageId);
+    useHandleAddFavorite(catImageId);
+
+  const { isPending: isDeleting, handleDeleteFavourite } =
+    useHandleDeleteFavorite(catImageId);
+
+  function handleFavourite(): void {
+    if (isFavourite) {
+      handleDeleteFavourite();
+    } else {
+      handleAddFavourite();
+    }
+  }
 
   if (!catImageId) {
     return <div>No image selected</div>;
@@ -31,10 +48,10 @@ const CatImageDetails = ({
     <article className={styles.CatImageDetails}>
       <div
         className={`${styles.heartContainer} ${isPending && styles.disabled}`}
-        onClick={handleAddFavourite}
+        onClick={handleFavourite}
       >
         <img
-          src={getIconAndLoading(isFavourite, isPending)}
+          src={getIconAndLoading(isFavourite, isPending, isDeleting)}
           alt="heart"
           className={styles.heart}
         />
