@@ -7,6 +7,7 @@ export interface ParamsType {
   breed_id?: string;
   include_breeds?: boolean;
   sub_id?: string;
+  order?: "ASC" | "DESC" | "RANDOM";
 }
 
 export class Service<T> extends ServiceConfig {
