@@ -4,17 +4,26 @@ import { usePostItem } from "./usePostItem";
 import { useFavouritesContext } from "./useFavouritesContext";
 import { getUserId } from "../utils/helpers";
 
-interface HandleFavorite {
+interface FavouriteSaveResponse {
+  id: number;
+  message: string;
+}
+
+interface IUseHandleAddFavorite {
   isFavourite: boolean;
   isPending: boolean;
   handleAddFavourite: () => Promise<void>;
 }
 
-export function useHandleFavorite(catImageId: string): HandleFavorite {
+export function useHandleAddFavorite(
+  catImageId: string
+): IUseHandleAddFavorite {
   const [isFavourite, setIsFavourite] = useState(false);
 
-  const { isPending, saveItem } =
-    usePostItem<FavouriteBodyForSaving>("favourites");
+  const { isPending, saveItem } = usePostItem<
+    FavouriteBodyForSaving,
+    FavouriteSaveResponse
+  >("favourites");
 
   const { favourites, setFavourites } = useFavouritesContext();
 
@@ -23,16 +32,27 @@ export function useHandleFavorite(catImageId: string): HandleFavorite {
     await saveItem({
       image_id: catImageId,
       sub_id: getUserId()
-    }).then(() => {
+    }).then((response) => {
       if (setFavourites) {
-        setFavourites([...favourites, catImageId]);
+        setFavourites([
+          ...favourites,
+          {
+            image_id: catImageId,
+            id: response.id,
+            sub_id: getUserId(),
+            created_at: new Date().toISOString()
+          }
+        ]);
       }
     });
   }
 
   useEffect(() => {
-    if (!favourites || !favourites.length || !catImageId) return;
-    if (favourites.includes(catImageId)) {
+    if (!favourites || !favourites.length || !catImageId) {
+      setIsFavourite(false);
+      return;
+    }
+    if (favourites.some((favourite) => favourite.image_id === catImageId)) {
       setIsFavourite(true);
     }
   }, [catImageId, favourites]);
