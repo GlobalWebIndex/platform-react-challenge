@@ -1,0 +1,21 @@
+.FavouriteCard {
+  width: 100%;
+  height: 5vh;
+  overflow: hidden;
+  box-sizing: border-box;
+  box-shadow: var(--box-shadow);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.FavouriteCard:hover,
+.FavouriteCard:focus {
+  scale: 1.02;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  // margin-bottom: 1rem;
+}
