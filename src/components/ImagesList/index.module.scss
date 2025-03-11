@@ -3,4 +3,9 @@
   height: 100%;
   object-fit: contain;
   margin-bottom: 1rem;
+  cursor: pointer;
+}
+.image:hover,
+.image:focus {
+  opacity: 0.8;
 }
