@@ -6,6 +6,7 @@ export interface ParamsType {
   limit: number;
   breed_id?: string;
   include_breeds?: boolean;
+  sub_id?: string;
 }
 
 export class Service<T> extends ServiceConfig {
@@ -53,6 +54,32 @@ export class Service<T> extends ServiceConfig {
   }): Promise<T> => {
     try {
       const response = await this._api.get<T>(this._path, {
+        params: { ...this._params, ...params },
+        signal
+      });
+      return response.data;
+    } catch (error) {
+      if (axios.isCancel(error)) {
+        console.warn("Request was cancelled: ", error.message);
+        return {} as T;
+      } else {
+        console.error(error);
+        throw new Error(`Error fetching data:${(error as Error).message}`);
+      }
+    }
+  };
+
+  postEntity = async ({
+    params,
+    body,
+    signal
+  }: {
+    params: Partial<ParamsType>;
+    body?: T;
+    signal?: AbortSignal;
+  }): Promise<T> => {
+    try {
+      const response = await this._api.post<T>(this._path, body, {
         params: { ...this._params, ...params },
         signal
       });
