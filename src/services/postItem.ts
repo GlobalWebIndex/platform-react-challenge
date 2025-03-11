@@ -7,13 +7,13 @@ interface PostItemProps<T> {
   body?: T;
 }
 
-export async function postItem<T>({
+export async function postItem<T, R>({
   signal,
   params,
   path,
   body
-}: PostItemProps<T>): Promise<T> {
-  const service = new Service<T>(path);
+}: PostItemProps<T>): Promise<R> {
+  const service = new Service<T, R>(path);
 
   try {
     const response = await service.postEntity({ params, signal, body });
@@ -24,6 +24,6 @@ export async function postItem<T>({
     } else {
       console.error("Error posting cat image: ", (error as Error).message);
     }
-    return {} as T;
+    return {} as R;
   }
 }
