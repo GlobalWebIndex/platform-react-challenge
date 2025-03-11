@@ -10,7 +10,7 @@ export interface ParamsType {
   order?: "ASC" | "DESC" | "RANDOM";
 }
 
-export class Service<T = unknown> extends ServiceConfig {
+export class Service<T = unknown, R = unknown> extends ServiceConfig {
   private readonly _path: string;
   private _params: ParamsType = {
     page: 0,
@@ -78,9 +78,9 @@ export class Service<T = unknown> extends ServiceConfig {
     params?: Partial<ParamsType>;
     body?: T;
     signal?: AbortSignal;
-  }): Promise<T> => {
+  }): Promise<R> => {
     try {
-      const response = await this._api.post<T>(this._path, body, {
+      const response = await this._api.post<R>(this._path, body, {
         params: { ...this._params, ...params },
         signal
       });
@@ -88,7 +88,7 @@ export class Service<T = unknown> extends ServiceConfig {
     } catch (error) {
       if (axios.isCancel(error)) {
         console.warn("Request was cancelled: ", error.message);
-        return {} as T;
+        return {} as R;
       } else {
         console.error(error);
         throw new Error(`Error fetching data:${(error as Error).message}`);
