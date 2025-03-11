@@ -4,16 +4,21 @@ import { useGetItems } from "../../hooks/useGetItems";
 import { handleNonValidImage } from "../../utils/helpers";
 import styles from "./index.module.scss";
 import { Breed } from "../../models/Breed";
+import { useGetById } from "../../hooks/useGetById";
 
-const ImagesList = ({ breed }: { breed: Breed }): JSX.Element => {
+const ImagesList = ({ breedId }: { breedId: string }): JSX.Element => {
   const { items, isLoading, setDynamicParams } = useGetItems<CatImage>(
     "images/search",
-    { breed_id: breed.id, include_breeds: false }
+    { breed_id: breedId, include_breeds: false }
   );
 
+  const { item, isLoading: isLoadingItem } = useGetById<Breed>(
+    `breeds/${breedId}`
+  );
+  console.log("item: ", item);
   return (
     <div>
-      {breed.name}
+      {item.name}
       {items.map((item) => (
         <img
           key={item.id}

@@ -15,7 +15,7 @@ const App = (): JSX.Element => {
       <Routes>
         <Route path="/" element={<Navigate to="/cat-images" replace />} />
         <Route path="/cat-images/:id?" element={<LandingPage />} />
-        <Route path="/cat-breeds" element={<CatBreeds />} />
+        <Route path="/cat-breeds/:id?" element={<CatBreeds />} />
         <Route path="/favourites" element={<Favourites />} />
         <Route
           path="*"

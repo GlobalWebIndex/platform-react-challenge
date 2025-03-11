@@ -1,20 +1,16 @@
-import React, { JSX } from "react";
+import { JSX } from "react";
 import { Breed } from "../../models/Breed";
 import styles from "./index.module.scss";
 
 const BreedCard = ({
   breed,
-  setSelectedItem
+  onClickFunction
 }: {
   breed: Breed;
-  setSelectedItem: (breed: Breed) => void;
+  onClickFunction: () => void;
 }): JSX.Element => {
-  function openModal(): void {
-    setSelectedItem(breed);
-    document.body.classList.add("noScroll");
-  }
   return (
-    <article className={styles.card} onClick={openModal}>
+    <article className={styles.card} onClick={onClickFunction}>
       <nav className={styles.name}>{breed.name}</nav>
     </article>
   );

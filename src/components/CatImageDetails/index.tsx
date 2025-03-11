@@ -49,7 +49,11 @@ const CatImageDetails = ({
 
       <footer className={styles.breedContainer}>
         {item.breeds?.map((breed) => (
-          <Link to={"/cat-breeds"} className={styles.breed} key={breed.id}>
+          <Link
+            to={`/cat-breeds/${breed.id}`}
+            className={styles.breed}
+            key={breed.id}
+          >
             {breed.name}
           </Link>
         ))}
