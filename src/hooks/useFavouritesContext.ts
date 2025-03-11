@@ -4,7 +4,7 @@ import {
   FavouritesContextType
 } from "../contexts/favouritesContext";
 
-export function useFavourites(): FavouritesContextType {
+export function useFavouritesContext(): FavouritesContextType {
   const context = useContext(FavouritesContext);
   if (!context) {
     throw new Error("useFavourites must be used within a FavouritesProvider");
