@@ -1,4 +1,3 @@
-import React, { FC } from "react";
 import styles from "./index.module.scss";
 import CatImageCard from "../CatImageCard";
 import { ParamsType } from "../../services/Service";
@@ -11,12 +10,12 @@ interface CatImageListProps {
   setDynamicParams?: React.Dispatch<React.SetStateAction<Partial<ParamsType>>>;
   openModal: (catImageId: string) => void;
 }
-export const CatImageList: FC<CatImageListProps> = ({
+export const CatImageList = ({
   items,
   isLoading,
   setDynamicParams,
   openModal
-}) => {
+}: CatImageListProps) => {
   return (
     <section className={styles.CatImageList}>
       {items.map((item) => (

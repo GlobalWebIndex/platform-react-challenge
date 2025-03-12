@@ -1,9 +1,9 @@
-import { FC } from "react";
+import { JSX } from "react";
 import styles from "./index.module.scss";
 import { handleNonValidImage } from "../../utils/helpers";
 import { useNavigate } from "react-router-dom";
 
-export const Navbar: FC<{ openMenu: () => void }> = ({ openMenu }) => {
+export const Navbar = ({ openMenu }: { openMenu: () => void }): JSX.Element => {
   const navigate = useNavigate();
 
   function onClickFunction(): void {

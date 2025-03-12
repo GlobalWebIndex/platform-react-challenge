@@ -1,8 +1,12 @@
-import { FC } from "react";
+import { JSX } from "react";
 import styles from "./index.module.scss";
 import { Link } from "react-router-dom";
 
-export const NavbarMenu: FC<{ closeModal: () => void }> = ({ closeModal }) => {
+export const NavbarMenu = ({
+  closeModal
+}: {
+  closeModal: () => void;
+}): JSX.Element => {
   return (
     <div className={styles.NavbarMenu}>
       <Link to="/cat-images" onClick={closeModal}>

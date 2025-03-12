@@ -1,4 +1,4 @@
-import { FC } from "react";
+import { JSX } from "react";
 import { useGetFavourites } from "../../hooks/useGetFavourites";
 import MyModal from "../../components/MyModal";
 import CatImageDetails from "../../components/CatImageDetails";
@@ -6,7 +6,7 @@ import styles from "./index.module.scss";
 import { useModal } from "../../hooks/useModal";
 import { CatImageList } from "../../components/CatImageList";
 
-const Favourites: FC = () => {
+const Favourites = (): JSX.Element => {
   const { items, isLoading } = useGetFavourites();
 
   const { selectedCatImageId, closeModal, openModal } = useModal({

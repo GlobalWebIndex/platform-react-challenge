@@ -1,6 +1,6 @@
-import { FC } from "react";
+import { JSX } from "react";
 import styles from "./index.module.scss";
 
-export const CustomPlaceholder: FC = () => {
+export const CustomPlaceholder = (): JSX.Element => {
   return <div className={styles.CustomPlaceholder} />;
 };

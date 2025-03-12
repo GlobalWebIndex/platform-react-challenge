@@ -1,4 +1,4 @@
-import { FC } from "react";
+import { JSX } from "react";
 import styles from "./index.module.scss";
 import MyModal from "../../components/MyModal";
 import CatImageDetails from "../../components/CatImageDetails";
@@ -7,7 +7,7 @@ import { useGetItems } from "../../hooks/useGetItems";
 import { useModal } from "../../hooks/useModal";
 import { CatImageList } from "../../components/CatImageList";
 
-const LandingPage: FC = () => {
+const LandingPage = (): JSX.Element => {
   const { items, isLoading, setDynamicParams } =
     useGetItems<CatImage>("images/search");
 

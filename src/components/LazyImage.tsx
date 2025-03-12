@@ -1,4 +1,4 @@
-import React, { FC, useEffect, useRef, useState } from "react";
+import { JSX, useEffect, useRef, useState } from "react";
 import { observerCardImage } from "../utils/observer";
 import { CustomPlaceholder } from "./CustomPlaceholder";
 import { handleNonValidImage } from "../utils/helpers";
@@ -9,13 +9,13 @@ interface LazyImageProps {
   onClickFunction: () => void;
   styles?: Record<string, string>;
 }
-export const LazyImage: FC<LazyImageProps> = ({
+export const LazyImage = ({
   src,
   alt = "",
   ariaLabel = "",
   onClickFunction,
   styles = {}
-}) => {
+}: LazyImageProps): JSX.Element => {
   const imgRef = useRef<HTMLImageElement>(null);
 
   const [isLoaded, setIsLoaded] = useState(false);
