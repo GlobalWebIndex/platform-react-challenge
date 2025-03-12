@@ -1,0 +1,27 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--nav-height);
+  background-color: #dfdede;
+  padding: 0.5rem;
+  box-shadow: var(--box-shadow);
+  display: grid;
+  grid-template-columns: max-content 1fr max-content;
+  grid-template-rows: 100%;
+  align-items: center;
+  gap: 1rem;
+  h1 {
+    margin: 0;
+  }
+}
+
+.logo {
+  height: 100%;
+}
+
+.menuIcon {
+  height: 2rem;
+  margin-right: 0.5rem;
+}
