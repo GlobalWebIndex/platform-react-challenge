@@ -31,6 +31,14 @@
   animation-duration: 1.5s;
 }
 
+.closeIcon {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  height: calc(var(--nav-height) / 2);
+  cursor: pointer;
+}
+
 @keyframes showOverlay {
   from {
     opacity: 0;
