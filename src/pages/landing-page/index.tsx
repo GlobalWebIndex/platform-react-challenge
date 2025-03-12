@@ -1,15 +1,13 @@
-import { JSX } from "react";
+import { FC } from "react";
 import styles from "./index.module.scss";
-import CatImageCard from "../../components/CatImageCard";
-import { ParamsType } from "../../services/Service";
 import MyModal from "../../components/MyModal";
 import CatImageDetails from "../../components/CatImageDetails";
 import { CatImage } from "../../models/CatImage";
 import { useGetItems } from "../../hooks/useGetItems";
-import { CustomPlaceholder } from "../../components/CustomPlaceholder";
 import { useModal } from "../../hooks/useModal";
+import { CatImageList } from "../../components/CatImageList";
 
-const LandingPage = (): JSX.Element => {
+const LandingPage: FC = () => {
   const { items, isLoading, setDynamicParams } =
     useGetItems<CatImage>("images/search");
 
@@ -19,30 +17,14 @@ const LandingPage = (): JSX.Element => {
 
   return (
     <main className={styles.LandingPage}>
-      <section className={styles.catImages}>
-        {items.map((item) => (
-          <CatImageCard
-            key={item.id}
-            catImage={item}
-            onClickFunction={() => openModal(item.id)}
-          />
-        ))}
-        {isLoading ? (
-          new Array(3).fill(0).map((__, idx) => <CustomPlaceholder key={idx} />)
-        ) : (
-          <button
-            className={styles.loadMoreButton}
-            onClick={() =>
-              setDynamicParams((prevParams: Partial<ParamsType>) => ({
-                ...prevParams,
-                page: (prevParams.page ?? 0) + 1
-              }))
-            }
-          >
-            Load More
-          </button>
-        )}
-      </section>
+      <h2>Cat Images</h2>
+      <CatImageList
+        items={items}
+        isLoading={isLoading}
+        setDynamicParams={setDynamicParams}
+        openModal={openModal}
+      />
+
       {selectedCatImageId && (
         <MyModal closeModal={closeModal}>
           <CatImageDetails catImageId={selectedCatImageId} />

@@ -1,0 +1,47 @@
+import React, { FC } from "react";
+import styles from "./index.module.scss";
+import CatImageCard from "../CatImageCard";
+import { ParamsType } from "../../services/Service";
+import { CustomPlaceholder } from "../CustomPlaceholder";
+import { CatImage } from "../../models/CatImage";
+
+interface CatImageListProps {
+  items: CatImage[];
+  isLoading: boolean;
+  setDynamicParams?: React.Dispatch<React.SetStateAction<Partial<ParamsType>>>;
+  openModal: (catImageId: string) => void;
+}
+export const CatImageList: FC<CatImageListProps> = ({
+  items,
+  isLoading,
+  setDynamicParams,
+  openModal
+}) => {
+  return (
+    <section className={styles.CatImageList}>
+      {items.map((item) => (
+        <CatImageCard
+          key={item.id}
+          catImage={item}
+          onClickFunction={() => openModal(item.id)}
+        />
+      ))}
+      {isLoading &&
+        new Array(3).fill(0).map((__, idx) => <CustomPlaceholder key={idx} />)}
+
+      {!isLoading && setDynamicParams && (
+        <button
+          className={styles.LoadMoreButton}
+          onClick={() =>
+            setDynamicParams((prevParams: Partial<ParamsType>) => ({
+              ...prevParams,
+              page: (prevParams.page ?? 0) + 1
+            }))
+          }
+        >
+          Load More
+        </button>
+      )}
+    </section>
+  );
+};

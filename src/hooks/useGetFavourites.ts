@@ -4,7 +4,11 @@ import { getUserId } from "../utils/helpers";
 import { useGetItems } from "./useGetItems";
 import { useFavouritesContext } from "./useFavouritesContext";
 
-export function useGetFavourites(): void {
+interface UseGetFavouritesReturn {
+  items: Favourite[];
+  isLoading: boolean;
+}
+export function useGetFavourites(): UseGetFavouritesReturn {
   const { items, isLoading, setPath } = useGetItems<Favourite>("", {
     sub_id: getUserId()
   });
@@ -24,4 +28,9 @@ export function useGetFavourites(): void {
       }
     }
   }, [items, isLoading, setFavourites]);
+
+  return {
+    items,
+    isLoading
+  };
 }
