@@ -45,19 +45,21 @@ const CatBreeds = (): JSX.Element => {
             onClickFunction={() => openModal(item.id)}
           />
         ))}
-        {isLoading && <p>Loading...</p>}
-
-        <button
-          className={styles.loadMoreButton}
-          onClick={() =>
-            setDynamicParams((prevParams: Partial<ParamsType>) => ({
-              ...prevParams,
-              page: (prevParams.page ?? 0) + 1
-            }))
-          }
-        >
-          Load More
-        </button>
+        {isLoading ? (
+          <p>Loading...</p>
+        ) : (
+          <button
+            className={styles.loadMoreButton}
+            onClick={() =>
+              setDynamicParams((prevParams: Partial<ParamsType>) => ({
+                ...prevParams,
+                page: (prevParams.page ?? 0) + 1
+              }))
+            }
+          >
+            Load More
+          </button>
+        )}
       </section>
       {selectedBreedId && (
         <MyModal closeModal={closeModal}>
