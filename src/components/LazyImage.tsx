@@ -47,7 +47,6 @@ export const LazyImage: FC<LazyImageProps> = ({
         onError={handleNonValidImage}
         onLoad={() => setIsLoaded(true)}
         onClick={onClickFunction}
-        loading="lazy"
         className={styles.image}
       />
     </div>
