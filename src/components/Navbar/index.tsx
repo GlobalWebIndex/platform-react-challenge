@@ -1,8 +1,15 @@
 import { FC } from "react";
 import styles from "./index.module.scss";
 import { handleNonValidImage } from "../../utils/helpers";
+import { useNavigate } from "react-router-dom";
 
 export const Navbar: FC<{ openMenu: () => void }> = ({ openMenu }) => {
+  const navigate = useNavigate();
+
+  function onClickFunction(): void {
+    navigate("/");
+  }
+
   return (
     <div className={styles.navbar}>
       <img
@@ -11,10 +18,12 @@ export const Navbar: FC<{ openMenu: () => void }> = ({ openMenu }) => {
         aria-label="Cat head"
         className={styles.logo}
         onError={handleNonValidImage}
-        // onClick={onClickFunction}
+        onClick={onClickFunction}
         loading="lazy"
       />
-      <h1 className={styles.title}>Cat Lover</h1>
+      <h1 className={styles.title} onClick={onClickFunction}>
+        Cat Lover
+      </h1>
       <img
         src="/menu.svg"
         alt="Menu"
