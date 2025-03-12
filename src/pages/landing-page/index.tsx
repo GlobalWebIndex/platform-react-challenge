@@ -7,6 +7,7 @@ import CatImageDetails from "../../components/CatImageDetails";
 import { CatImage } from "../../models/CatImage";
 import { useGetItems } from "../../hooks/useGetItems";
 import { useNavigate, useParams } from "react-router-dom";
+import { CustomPlaceholder } from "../../components/CustomPlaceholder";
 
 const LandingPage = (): JSX.Element => {
   const { id } = useParams();
@@ -46,19 +47,21 @@ const LandingPage = (): JSX.Element => {
             onClickFunction={() => openModal(item.id)}
           />
         ))}
-        {isLoading && <p>Loading...</p>}
-
-        <button
-          className={styles.loadMoreButton}
-          onClick={() =>
-            setDynamicParams((prevParams: Partial<ParamsType>) => ({
-              ...prevParams,
-              page: (prevParams.page ?? 0) + 1
-            }))
-          }
-        >
-          Load More
-        </button>
+        {isLoading ? (
+          new Array(3).fill(0).map((__, idx) => <CustomPlaceholder key={idx} />)
+        ) : (
+          <button
+            className={styles.loadMoreButton}
+            onClick={() =>
+              setDynamicParams((prevParams: Partial<ParamsType>) => ({
+                ...prevParams,
+                page: (prevParams.page ?? 0) + 1
+              }))
+            }
+          >
+            Load More
+          </button>
+        )}
       </section>
       {selectedCatImageId && (
         <MyModal closeModal={closeModal}>
