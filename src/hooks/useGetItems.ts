@@ -23,7 +23,7 @@ export function useGetItems<T>(
   params?: Partial<ParamsType>
 ): IUseGetItems<T> {
   const [items, setItems] = useState<T[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [path, setPath] = useState(initialPath);
   const [dynamicParams, setDynamicParams] = useState<Partial<ParamsType>>({
     ...defaultParams,
@@ -35,7 +35,6 @@ export function useGetItems<T>(
 
     const abortController = new AbortController();
 
-    setIsLoading(true);
     fetchItems<T>({ dynamicParams, signal: abortController.signal, path })
       .then((response) => {
         setItems((prevItems) => [...prevItems, ...response]);
