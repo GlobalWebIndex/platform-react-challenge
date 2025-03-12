@@ -3,6 +3,7 @@ import CatImageCard from "../CatImageCard";
 import { ParamsType } from "../../services/Service";
 import { CustomPlaceholder } from "../CustomPlaceholder";
 import { CatImage } from "../../models/CatImage";
+import React, { JSX } from "react";
 
 interface CatImageListProps {
   items: CatImage[];
@@ -10,12 +11,13 @@ interface CatImageListProps {
   setDynamicParams?: React.Dispatch<React.SetStateAction<Partial<ParamsType>>>;
   openModal: (catImageId: string) => void;
 }
+
 export const CatImageList = ({
   items,
   isLoading,
   setDynamicParams,
   openModal
-}: CatImageListProps) => {
+}: CatImageListProps): JSX.Element => {
   return (
     <section className={styles.CatImageList}>
       {items.map((item) => (
@@ -25,10 +27,10 @@ export const CatImageList = ({
           onClickFunction={() => openModal(item.id)}
         />
       ))}
-      {isLoading &&
+      {(isLoading || items.length === 0) &&
         new Array(3).fill(0).map((__, idx) => <CustomPlaceholder key={idx} />)}
 
-      {!isLoading && setDynamicParams && (
+      {!isLoading && items.length > 0 && setDynamicParams && (
         <button
           className={styles.LoadMoreButton}
           onClick={() =>
