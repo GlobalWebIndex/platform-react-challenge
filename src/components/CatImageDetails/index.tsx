@@ -6,6 +6,7 @@ import { useGetById } from "../../hooks/useGetById";
 import { Link } from "react-router-dom";
 import { useHandleAddFavorite } from "../../hooks/useHandleAddFavorite";
 import { useHandleDeleteFavorite } from "../../hooks/useHandleDeleteFavorite";
+import { CustomPlaceholder } from "../CustomPlaceholder";
 
 function getIconAndLoading(
   isFavourite: boolean,
@@ -42,7 +43,7 @@ const CatImageDetails = ({
     return <div>No image selected</div>;
   }
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <CustomPlaceholder />;
   }
   return (
     <article className={styles.CatImageDetails}>
@@ -63,18 +64,19 @@ const CatImageDetails = ({
         onError={handleNonValidImage}
         className={styles.image}
       />
-
-      <footer className={styles.breedContainer}>
-        {item.breeds?.map((breed) => (
-          <Link
-            to={`/cat-breeds/${breed.id}`}
-            className={styles.breed}
-            key={breed.id}
-          >
-            {breed.name}
-          </Link>
-        ))}
-      </footer>
+      {item.breeds?.length > 0 && (
+        <footer className={styles.breedContainer}>
+          {item.breeds?.map((breed) => (
+            <Link
+              to={`/cat-breeds/${breed.id}`}
+              className={styles.breed}
+              key={breed.id}
+            >
+              {breed.name}
+            </Link>
+          ))}
+        </footer>
+      )}
     </article>
   );
 };
