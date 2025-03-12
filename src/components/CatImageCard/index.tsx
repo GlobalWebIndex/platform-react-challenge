@@ -1,7 +1,7 @@
 import { JSX } from "react";
 import styles from "./index.module.scss";
 import { CatImage } from "../../models/CatImage";
-import { handleNonValidImage } from "../../utils/helpers";
+import { LazyImage } from "../LazyImage";
 
 const CatImageCard = ({
   catImage,
@@ -12,14 +12,12 @@ const CatImageCard = ({
 }): JSX.Element => {
   return (
     <div className={styles.CatImageCard}>
-      <img
+      <LazyImage
         src={catImage.url}
-        alt={catImage.id}
-        aria-label={catImage.id}
-        onError={handleNonValidImage}
-        className={styles.image}
-        onClick={onClickFunction}
-        loading="lazy"
+        alt={`Cat image with id ${catImage.id}`}
+        ariaLabel={`Cat image with id ${catImage.id}`}
+        onClickFunction={onClickFunction}
+        styles={styles}
       />
     </div>
   );
