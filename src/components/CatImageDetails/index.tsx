@@ -64,7 +64,7 @@ const CatImageDetails = ({
         onError={handleNonValidImage}
         className={styles.image}
       />
-      {item.breeds?.length > 0 && (
+      {item?.breeds && item.breeds?.length > 0 && (
         <footer className={styles.breedContainer}>
           {item.breeds?.map((breed) => (
             <Link
