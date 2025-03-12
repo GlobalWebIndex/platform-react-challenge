@@ -1,8 +1,11 @@
 .items {
   display: grid;
-  gap: 1rem;
+  gap: 1.5rem;
   grid-template-columns: max-content;
   justify-content: center;
+  text-align: center;
+  padding: calc(var(--nav-height) / 2) 0;
+
   button {
     justify-self: center;
   }
