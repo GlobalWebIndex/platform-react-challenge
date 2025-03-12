@@ -1,7 +1,7 @@
 const observerCardImageOptions = {
   root: null,
   rootMargin: "100px",
-  threshold: 0.5
+  threshold: 0
 };
 function lazyLoadImage(
   entries: IntersectionObserverEntry[],
