@@ -1,40 +1,20 @@
-import { JSX, useEffect, useState } from "react";
+import { JSX } from "react";
 import CatImageCard from "../../components/CatImageCard";
 import { useGetFavourites } from "../../hooks/useGetFavourites";
 import { useFavouritesContext } from "../../hooks/useFavouritesContext";
-import { useNavigate, useParams } from "react-router-dom";
 import MyModal from "../../components/MyModal";
 import CatImageDetails from "../../components/CatImageDetails";
 import styles from "./index.module.scss";
+import { useModal } from "../../hooks/useModal";
 
 const Favourites = (): JSX.Element => {
   useGetFavourites();
 
   const { favourites: items } = useFavouritesContext();
 
-  const { id } = useParams();
-  const navigate = useNavigate();
-
-  const [selectedCatImageId, setSelectedCatImageId] = useState<string | null>(
-    null
-  );
-
-  function closeModal(): void {
-    setSelectedCatImageId(null);
-    document.body.classList.remove("noScroll");
-    navigate("/favourites");
-  }
-
-  function openModal(catImageId: string): void {
-    setSelectedCatImageId(catImageId);
-    document.body.classList.add("noScroll");
-    navigate(`/favourites/${catImageId}`);
-  }
-
-  useEffect(() => {
-    if (!id) return;
-    setSelectedCatImageId(id);
-  }, [id]);
+  const { selectedCatImageId, closeModal, openModal } = useModal({
+    url: "/favourites"
+  });
 
   return (
     <div className={styles.Favourites}>

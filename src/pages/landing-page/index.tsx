@@ -1,4 +1,4 @@
-import { JSX, useEffect, useState } from "react";
+import { JSX } from "react";
 import styles from "./index.module.scss";
 import CatImageCard from "../../components/CatImageCard";
 import { ParamsType } from "../../services/Service";
@@ -6,36 +6,16 @@ import MyModal from "../../components/MyModal";
 import CatImageDetails from "../../components/CatImageDetails";
 import { CatImage } from "../../models/CatImage";
 import { useGetItems } from "../../hooks/useGetItems";
-import { useNavigate, useParams } from "react-router-dom";
 import { CustomPlaceholder } from "../../components/CustomPlaceholder";
+import { useModal } from "../../hooks/useModal";
 
 const LandingPage = (): JSX.Element => {
-  const { id } = useParams();
-  const navigate = useNavigate();
-
   const { items, isLoading, setDynamicParams } =
     useGetItems<CatImage>("images/search");
 
-  const [selectedCatImageId, setSelectedCatImageId] = useState<string | null>(
-    null
-  );
-
-  function closeModal(): void {
-    setSelectedCatImageId(null);
-    document.body.classList.remove("noScroll");
-    navigate("/cat-images");
-  }
-
-  function openModal(catImageId: string): void {
-    setSelectedCatImageId(catImageId);
-    document.body.classList.add("noScroll");
-    navigate(`/cat-images/${catImageId}`);
-  }
-
-  useEffect(() => {
-    if (!id) return;
-    setSelectedCatImageId(id);
-  }, [id]);
+  const { selectedCatImageId, closeModal, openModal } = useModal({
+    url: "/cat-images"
+  });
 
   return (
     <main className={styles.LandingPage}>
