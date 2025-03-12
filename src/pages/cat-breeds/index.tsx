@@ -5,7 +5,7 @@ import styles from "./index.module.scss";
 import { ParamsType } from "../../services/Service";
 import BreedCard from "../../components/BreedCard";
 import MyModal from "../../components/MyModal";
-import ImagesList from "../../components/ImagesList";
+import BreedDetails from "../../components/BreedDetails";
 import { useNavigate, useParams } from "react-router-dom";
 
 const CatBreeds = (): JSX.Element => {
@@ -63,7 +63,7 @@ const CatBreeds = (): JSX.Element => {
       </section>
       {selectedBreedId && (
         <MyModal closeModal={closeModal}>
-          <ImagesList breedId={selectedBreedId} />
+          <BreedDetails breedId={selectedBreedId} />
         </MyModal>
       )}
     </main>

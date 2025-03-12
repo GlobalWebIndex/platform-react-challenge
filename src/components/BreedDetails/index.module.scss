@@ -1,0 +1,19 @@
+.BreedDetails {
+  text-align: justify;
+  h3 {
+    text-align: center;
+  }
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  margin-bottom: 1rem;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+}
+.image:hover,
+.image:focus {
+  opacity: 0.8;
+}
