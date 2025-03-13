@@ -28,4 +28,9 @@
 .menuIcon {
   height: 2rem;
   margin-right: 0.5rem;
+  cursor: pointer;
+}
+.menuIcon:hover,
+.menuIcon:focus {
+  scale: 1.05;
 }
