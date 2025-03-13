@@ -13,7 +13,7 @@ const FavouriteCard = ({
   return (
     <div className={styles.FavouriteCard}>
       <img
-        src={item.image.url}
+        src={item?.image?.url}
         alt="cat"
         aria-label="cat"
         onError={handleNonValidImage}
