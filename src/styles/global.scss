@@ -84,3 +84,13 @@ button:focus {
 .noScroll {
   overflow: hidden;
 }
+
+.noStylesButton {
+  all: unset;
+  display: inline-block;
+}
+.noStylesButton:hover,
+.noStylesButton:focus {
+  all: unset;
+  display: inline-block;
+}
