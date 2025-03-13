@@ -1,7 +1,7 @@
 import { JSX } from "react";
 import styles from "./index.module.scss";
-import { handleNonValidImage } from "../../utils/helpers";
-import { useNavigate } from "react-router-dom";
+import { handleNonValidImage, hasRestrictionsInAPI } from "../../utils/helpers";
+import { Link, useNavigate } from "react-router-dom";
 
 export const Navbar = ({ openMenu }: { openMenu: () => void }): JSX.Element => {
   const navigate = useNavigate();
@@ -31,6 +31,19 @@ export const Navbar = ({ openMenu }: { openMenu: () => void }): JSX.Element => {
         onError={handleNonValidImage}
         onClick={openMenu}
       />
+      <nav className={styles.navItems}>
+        <Link to="/cat-images" role="menuitem">
+          Cat Images
+        </Link>
+        <Link to="/cat-breeds" role="menuitem">
+          Cat Breeds
+        </Link>
+        {!hasRestrictionsInAPI() && (
+          <Link to="/favourites" role="menuitem">
+            Favourites
+          </Link>
+        )}
+      </nav>
     </div>
   );
 };
