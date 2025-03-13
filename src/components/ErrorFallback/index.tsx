@@ -6,13 +6,15 @@ export const ErrorFallback = ({
   error,
   resetErrorBoundary
 }: FallbackProps): JSX.Element => {
-  const errorLocal = typeof error === "string" ? { message: error } : error;
-
   return (
-    <div className={styles.ErrorFallback} role="alert">
+    <section
+      className={styles.ErrorFallback}
+      role="alert"
+      aria-live="assertive"
+    >
       <strong>Something went wrong:</strong>
-      <p>{errorLocal.message}</p>
+      <p>{error?.message || "An unknown error occurred."}</p>
       <button onClick={resetErrorBoundary}>Try again</button>
-    </div>
+    </section>
   );
 };

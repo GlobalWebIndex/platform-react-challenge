@@ -11,7 +11,7 @@ const FavouriteCard = ({
   onClickFunction: () => void;
 }): JSX.Element => {
   return (
-    <div className={styles.FavouriteCard}>
+    <article className={styles.FavouriteCard}>
       <img
         src={item?.image?.url}
         alt="cat"
@@ -21,7 +21,7 @@ const FavouriteCard = ({
         onClick={onClickFunction}
         loading="lazy"
       />
-    </div>
+    </article>
   );
 };
 export default FavouriteCard;

@@ -49,8 +49,8 @@ const CatImageDetails = ({
   return (
     <article className={styles.CatImageDetails}>
       {!hasRestrictionsInAPI() && (
-        <div
-          className={`${styles.heartContainer} ${isPending && styles.disabled}`}
+        <button
+          className={`${styles.heartButton} ${isPending && styles.disabled}`}
           onClick={handleFavourite}
         >
           <img
@@ -58,28 +58,30 @@ const CatImageDetails = ({
             alt="heart"
             className={styles.heart}
           />
-        </div>
+        </button>
       )}
-      <img
-        src={item?.url}
-        alt={`Cat image with id ${item?.id}`}
-        aria-label={`Cat image with id ${item?.id}`}
-        onError={handleNonValidImage}
-        className={styles.image}
-      />
-      {item?.breeds && item.breeds?.length > 0 && (
-        <footer className={styles.breedContainer}>
-          {item.breeds?.map((breed) => (
-            <Link
-              to={`/cat-breeds/${breed.id}`}
-              className={styles.breed}
-              key={breed.id}
-            >
-              {breed.name}
-            </Link>
-          ))}
-        </footer>
-      )}
+      <figure>
+        <img
+          src={item?.url}
+          alt={`Cat image with id ${item?.id}`}
+          aria-label={`Cat image with id ${item?.id}`}
+          onError={handleNonValidImage}
+          className={styles.image}
+        />
+        {item?.breeds && item.breeds?.length > 0 && (
+          <figcaption className={styles.breedContainer}>
+            {item.breeds?.map((breed) => (
+              <Link
+                to={`/cat-breeds/${breed.id}`}
+                className={styles.breed}
+                key={breed.id}
+              >
+                {breed.name}
+              </Link>
+            ))}
+          </figcaption>
+        )}
+      </figure>
     </article>
   );
 };
