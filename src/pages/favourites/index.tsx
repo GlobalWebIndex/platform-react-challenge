@@ -7,27 +7,42 @@ import { useModal } from "../../hooks/useModal";
 import { CatImageList } from "../../components/CatImageList";
 
 const Favourites = (): JSX.Element => {
-  const { items, isLoading } = useGetFavourites();
+  const { items, isLoading, isError } = useGetFavourites();
 
   const { selectedCatImageId, closeModal, openModal } = useModal({
     url: "/favourites"
   });
 
   return (
-    <main className={styles.Favourites}>
-      <h2>Favourites</h2>
-      <CatImageList
-        items={items.map((item) => item.image ?? { id: "", url: "" })}
-        isLoading={isLoading}
-        openModal={openModal}
-      />
-
+    <>
+      <main
+        className={styles.Favourites}
+        aria-label="Favourites"
+        aria-hidden={selectedCatImageId ? true : false}
+      >
+        <h2>Favourites</h2>
+        {!isLoading && !isError && items.length === 0 && (
+          <p>No favourites found.</p>
+        )}
+        {isError && (
+          <p className={styles.error}>
+            Something went wrong. Please try again later.
+          </p>
+        )}
+        {isLoading || items.length > 0 ? (
+          <CatImageList
+            items={items.map((item) => item.image ?? { id: "", url: "" })}
+            isLoading={isLoading}
+            openModal={openModal}
+          />
+        ) : null}
+      </main>
       {selectedCatImageId && (
         <MyModal closeModal={closeModal}>
           <CatImageDetails catImageId={selectedCatImageId} />
         </MyModal>
       )}
-    </main>
+    </>
   );
 };
 

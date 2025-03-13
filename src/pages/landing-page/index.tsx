@@ -8,7 +8,7 @@ import { useModal } from "../../hooks/useModal";
 import { CatImageList } from "../../components/CatImageList";
 
 const LandingPage = (): JSX.Element => {
-  const { items, isLoading, setDynamicParams } =
+  const { items, isLoading, isError, setDynamicParams } =
     useGetItems<CatImage>("images/search");
 
   const { selectedCatImageId, closeModal, openModal } = useModal({
@@ -16,21 +16,35 @@ const LandingPage = (): JSX.Element => {
   });
 
   return (
-    <main className={styles.LandingPage}>
-      <h2>Cat Images</h2>
-      <CatImageList
-        items={items}
-        isLoading={isLoading}
-        setDynamicParams={setDynamicParams}
-        openModal={openModal}
-      />
+    <>
+      <main
+        className={styles.LandingPage}
+        aria-label="Cat Images"
+        aria-hidden={selectedCatImageId ? true : false}
+      >
+        <h2>Cat Images</h2>
+        {!isLoading && !isError && items.length === 0 && (
+          <p>No cat images found. Please try again later.</p>
+        )}
+        {isError && (
+          <p className={styles.error}>
+            Something went wrong. Please try again later.
+          </p>
+        )}
 
+        <CatImageList
+          items={items}
+          isLoading={isLoading}
+          setDynamicParams={setDynamicParams}
+          openModal={openModal}
+        />
+      </main>
       {selectedCatImageId && (
         <MyModal closeModal={closeModal}>
           <CatImageDetails catImageId={selectedCatImageId} />
         </MyModal>
       )}
-    </main>
+    </>
   );
 };
 

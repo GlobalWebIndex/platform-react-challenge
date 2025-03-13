@@ -37,7 +37,12 @@ const CatBreeds = (): JSX.Element => {
 
   return (
     <main className={styles.CatBreeds}>
-      <section className={styles.items}>
+      <section
+        className={styles.items}
+        aria-label="Cat Breeds"
+        role="list"
+        aria-hidden={selectedBreedId ? true : false}
+      >
         {items.map((item) => (
           <BreedCard
             key={item.id}
