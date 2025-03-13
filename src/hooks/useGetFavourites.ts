@@ -1,6 +1,6 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { Favourite } from "../models/Favourite";
-import { getUserId } from "../utils/helpers";
+import { getUserId, hasRestrictionsInAPI } from "../utils/helpers";
 import { useGetItems } from "./useGetItems";
 import { useFavouritesContext } from "./useFavouritesContext";
 
@@ -10,15 +10,16 @@ interface UseGetFavouritesReturn {
   isError: boolean;
 }
 export function useGetFavourites(): UseGetFavouritesReturn {
+  const userId = useMemo(() => getUserId(), []);
+
   const { items, isLoading, isError, setPath } = useGetItems<Favourite>("", {
-    sub_id: getUserId()
+    sub_id: userId
   });
 
   const { setFavourites } = useFavouritesContext();
 
   useEffect(() => {
-    if (!getUserId()) return;
-
+    if (hasRestrictionsInAPI()) return;
     setPath("favourites");
   }, [setPath]);
 
