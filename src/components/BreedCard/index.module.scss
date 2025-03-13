@@ -1,13 +1,21 @@
 @use "../../styles/variables" as *;
 
-.card {
-  border: 1px solid #ccc;
+.BreedCard {
   box-shadow: $box-shadow;
-  padding: 0.2rem 1rem;
+  border: 1px solid #ccc;
   border-radius: 0.5rem;
+  background-color: white;
+  color: $text-color;
+  padding: 0.5rem 1rem;
+  width: 100%;
   cursor: pointer;
+
+  h3 {
+    margin: 0;
+  }
 }
-.card:hover {
+.BreedCard:hover,
+.BreedCard:focus {
   scale: 1.05;
   background-color: lightgray;
 }

@@ -10,9 +10,9 @@ const BreedCard = ({
   onClickFunction: () => void;
 }): JSX.Element => {
   return (
-    <article className={styles.card} onClick={onClickFunction}>
-      <nav className={styles.name}>{breed.name}</nav>
-    </article>
+    <button className={styles.BreedCard} onClick={onClickFunction}>
+      <h3 className={styles.name}>{breed.name}</h3>
+    </button>
   );
 };
 
