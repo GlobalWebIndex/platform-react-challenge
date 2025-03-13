@@ -21,18 +21,23 @@ const App = (): JSX.Element => {
   return (
     <>
       <BrowserRouter>
-        <Navbar openMenu={() => setOpenMenu(true)} />
-        <ErrorBoundary FallbackComponent={ErrorFallback}>
-          <Suspense fallback={<PageLoader />}>
-            <Routes>
-              <Route path="/" element={<Navigate to="/cat-images" replace />} />
-              <Route path="/cat-images/:id?" element={<LandingPage />} />
-              <Route path="/cat-breeds/:id?" element={<CatBreeds />} />
-              <Route path="/favourites/:id?" element={<Favourites />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </Suspense>
-        </ErrorBoundary>
+        <div className="AppContent" aria-hidden={openMenu}>
+          <Navbar openMenu={() => setOpenMenu(true)} />
+          <ErrorBoundary FallbackComponent={ErrorFallback}>
+            <Suspense fallback={<PageLoader />}>
+              <Routes>
+                <Route
+                  path="/"
+                  element={<Navigate to="/cat-images" replace />}
+                />
+                <Route path="/cat-images/:id?" element={<LandingPage />} />
+                <Route path="/cat-breeds/:id?" element={<CatBreeds />} />
+                <Route path="/favourites/:id?" element={<Favourites />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Suspense>
+          </ErrorBoundary>
+        </div>
         {openMenu && (
           <MyModal closeModal={() => setOpenMenu(false)}>
             <NavbarMenu closeModal={() => setOpenMenu(false)} />
