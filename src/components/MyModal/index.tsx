@@ -10,7 +10,6 @@ const MyModal = ({ closeModal, children }: MyModalProps): JSX.Element => {
   const handleClick = (event: React.MouseEvent<HTMLDivElement>): void => {
     event.preventDefault();
     closeModal();
-    console.log("clicked");
   };
 
   useEscapeClose(closeModal);
