@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-empty-function */
-import React from "react";
+import "@testing-library/jest-dom";
 import { BrowserRouter } from "react-router-dom";
 import { render, screen } from "@testing-library/react";
 import { Navbar } from "../../src/components/Navbar";
