@@ -18,6 +18,7 @@ function getIconAndLoading(
   }
   return isFavourite ? "/icons/heart-filled.svg" : "/icons/heart-empty.svg";
 }
+
 const CatImageDetails = ({
   catImageId
 }: {
@@ -59,8 +60,8 @@ const CatImageDetails = ({
       </div>
       <img
         src={item?.url}
-        alt={item?.id}
-        aria-label={item?.id}
+        alt={`Cat image with id ${item?.id}`}
+        aria-label={`Cat image with id ${item?.id}`}
         onError={handleNonValidImage}
         className={styles.image}
       />

@@ -20,11 +20,14 @@ const MyModal = ({ closeModal, children }: MyModalProps): JSX.Element => {
       <div
         className={styles.modalContainer}
         onClick={(event) => event.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
       >
         <img
           src="/close-rounded.svg"
           alt="Close"
           aria-label="Close"
+          role="button"
           className={styles.closeIcon}
           onClick={closeModal}
           loading="lazy"

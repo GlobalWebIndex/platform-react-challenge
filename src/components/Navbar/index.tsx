@@ -14,8 +14,8 @@ export const Navbar = ({ openMenu }: { openMenu: () => void }): JSX.Element => {
     <div className={styles.navbar}>
       <img
         src="/cat-head-100.png"
-        alt="Cat head"
-        aria-label="Cat head"
+        alt="Logo"
+        aria-label="Logo"
         className={styles.logo}
         onError={handleNonValidImage}
         onClick={handleNavigateHome}

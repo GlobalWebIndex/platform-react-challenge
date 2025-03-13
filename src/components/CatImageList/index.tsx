@@ -27,12 +27,14 @@ export const CatImageList = ({
           onClickFunction={() => openModal(item.id)}
         />
       ))}
-      {(isLoading || items.length === 0) &&
+      {isLoading &&
         new Array(3).fill(0).map((__, idx) => <CustomPlaceholder key={idx} />)}
 
       {!isLoading && items.length > 0 && setDynamicParams && (
         <button
           className={styles.LoadMoreButton}
+          aria-label="Load more cat images"
+          aria-pressed="false"
           onClick={() =>
             setDynamicParams((prevParams: Partial<ParamsType>) => ({
               ...prevParams,
