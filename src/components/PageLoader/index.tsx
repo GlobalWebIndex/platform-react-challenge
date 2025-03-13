@@ -3,15 +3,20 @@ import styles from "./index.module.scss";
 
 const PageLoader = (): JSX.Element => {
   return (
-    <div className={styles.PageLoader} role="status" aria-live="polite">
-      <strong>Loading...</strong>
+    <section
+      className={styles.PageLoader}
+      role="status"
+      aria-live="polite"
+      aria-busy="true"
+    >
+      <p>Loading...</p>
       <img
         src="/icons/loading.svg"
         alt="loading"
         aria-hidden="true"
         className={styles.icon}
       />
-    </div>
+    </section>
   );
 };
 
