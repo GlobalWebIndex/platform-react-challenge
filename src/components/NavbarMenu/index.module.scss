@@ -1,11 +1,13 @@
+@use "../../styles/variables" as *;
+
 .NavbarMenu {
   display: grid;
   gap: 2rem;
   justify-items: center;
-  padding: calc(var(--nav-height) / 2) 0;
+  padding: calc($nav-height / 2) 0;
   a {
     text-decoration: none;
-    color: black;
     font-weight: bold;
+    color: $text-color;
   }
 }

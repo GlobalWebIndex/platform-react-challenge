@@ -1,3 +1,5 @@
+@use "../../styles/variables" as *;
+
 .BreedDetails {
   text-align: justify;
   h3 {
@@ -10,7 +12,7 @@
   height: 100%;
   object-fit: contain;
   margin-bottom: 1rem;
-  border-radius: var(--border-radius);
+  border-radius: $border-radius;
   cursor: pointer;
 }
 .image:hover,

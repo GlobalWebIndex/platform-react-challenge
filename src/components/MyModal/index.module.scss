@@ -1,3 +1,5 @@
+@use "../../styles/variables" as *;
+
 .modalOverlay {
   position: fixed;
   top: 0;
@@ -35,7 +37,7 @@
   position: absolute;
   top: 1rem;
   right: 1rem;
-  height: calc(var(--nav-height) / 2);
+  height: calc($nav-height / 2);
   cursor: pointer;
 }
 .closeIcon:hover,
@@ -67,5 +69,11 @@
   }
   to {
     opacity: 0;
+  }
+}
+
+@media (min-width: $tablet) {
+  .modalContainer {
+    width: 20rem;
   }
 }

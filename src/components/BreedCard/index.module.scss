@@ -1,6 +1,8 @@
+@use "../../styles/variables" as *;
+
 .card {
   border: 1px solid #ccc;
-  box-shadow: var(--box-shadow);
+  box-shadow: $box-shadow;
   padding: 0.2rem 1rem;
   border-radius: 0.5rem;
   cursor: pointer;

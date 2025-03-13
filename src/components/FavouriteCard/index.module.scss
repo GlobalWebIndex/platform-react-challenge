@@ -1,9 +1,11 @@
+@use "../../styles/variables" as *;
+
 .FavouriteCard {
   width: 100%;
   height: 5vh;
   overflow: hidden;
   box-sizing: border-box;
-  box-shadow: var(--box-shadow);
+  box-shadow: $box-shadow;
   border-radius: 0.5rem;
   cursor: pointer;
 }
@@ -17,5 +19,4 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  // margin-bottom: 1rem;
 }

@@ -1,10 +1,39 @@
+@use "../../styles/variables" as *;
+
 .CatImageList {
   display: grid;
-  gap: 1rem;
+  gap: 3rem;
   padding: 5vw;
   justify-items: center;
 }
 
 .LoadMoreButton {
   margin-top: 2rem;
+}
+
+@media (min-width: $tablet) {
+  .CatImageList {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .LoadMoreButton {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: $desktop) {
+  .CatImageList {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .LoadMoreButton {
+    grid-column: span 3;
+  }
+}
+
+@media (min-width: $large-desktop) {
+  .CatImageList {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .LoadMoreButton {
+    grid-column: span 5;
+  }
 }

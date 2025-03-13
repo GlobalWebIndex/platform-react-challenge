@@ -1,3 +1,5 @@
+@use "../../styles/variables" as *;
+
 .PageLoader {
   position: fixed;
   top: 50%;
@@ -13,6 +15,6 @@
 }
 
 .icon {
-  height: calc(var(--nav-height) / 1.5);
-  color: var(--primary);
+  height: calc($nav-height / 1.5);
+  color: $primary-color;
 }
