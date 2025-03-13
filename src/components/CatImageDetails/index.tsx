@@ -1,6 +1,6 @@
 import { JSX } from "react";
 import { CatImage } from "../../models/CatImage";
-import { handleNonValidImage } from "../../utils/helpers";
+import { handleNonValidImage, hasRestrictionsInAPI } from "../../utils/helpers";
 import styles from "./index.module.scss";
 import { useGetById } from "../../hooks/useGetById";
 import { Link } from "react-router-dom";
@@ -48,16 +48,18 @@ const CatImageDetails = ({
   }
   return (
     <article className={styles.CatImageDetails}>
-      <div
-        className={`${styles.heartContainer} ${isPending && styles.disabled}`}
-        onClick={handleFavourite}
-      >
-        <img
-          src={getIconAndLoading(isFavourite, isPending, isDeleting)}
-          alt="heart"
-          className={styles.heart}
-        />
-      </div>
+      {!hasRestrictionsInAPI() && (
+        <div
+          className={`${styles.heartContainer} ${isPending && styles.disabled}`}
+          onClick={handleFavourite}
+        >
+          <img
+            src={getIconAndLoading(isFavourite, isPending, isDeleting)}
+            alt="heart"
+            className={styles.heart}
+          />
+        </div>
+      )}
       <img
         src={item?.url}
         alt={`Cat image with id ${item?.id}`}

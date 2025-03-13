@@ -1,6 +1,7 @@
 import { JSX } from "react";
 import styles from "./index.module.scss";
 import { Link } from "react-router-dom";
+import { hasRestrictionsInAPI } from "../../utils/helpers";
 
 export const NavbarMenu = ({
   closeModal
@@ -15,9 +16,11 @@ export const NavbarMenu = ({
       <Link to="/cat-breeds" onClick={closeModal} role="menuitem">
         Cat Breeds
       </Link>
-      <Link to="/favourites" onClick={closeModal} role="menuitem">
-        Favourites
-      </Link>
+      {!hasRestrictionsInAPI() && (
+        <Link to="/favourites" onClick={closeModal} role="menuitem">
+          Favourites
+        </Link>
+      )}
     </div>
   );
 };
