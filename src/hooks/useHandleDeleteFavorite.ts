@@ -1,5 +1,6 @@
 import { useFavouritesContext } from "./useFavouritesContext";
 import { useDeleteItem } from "./useDeleteItem";
+import { useCallback } from "react";
 
 interface HandleFavorite {
   isPending: boolean;
@@ -8,7 +9,7 @@ interface HandleFavorite {
 
 export function useHandleDeleteFavorite(catImageId: string): HandleFavorite {
   const { favourites, setFavourites } = useFavouritesContext();
-  console.log("favourites: ", favourites);
+
   const favourite = favourites.find(
     (favourite) => favourite.image_id === catImageId
   );
@@ -16,16 +17,19 @@ export function useHandleDeleteFavorite(catImageId: string): HandleFavorite {
     `favourites/${favourite?.id}`
   );
 
-  async function handleDeleteFavourite(): Promise<void> {
+  const handleDeleteFavourite = useCallback(async (): Promise<void> => {
     if (!catImageId || isPending) return;
-    await handleDeleteItem().then(() => {
+    try {
+      await handleDeleteItem();
       if (setFavourites) {
-        setFavourites(
-          favourites.filter((favourite) => favourite.image_id !== catImageId)
+        setFavourites((prev) =>
+          prev.filter((favourite) => favourite.image_id !== catImageId)
         );
       }
-    });
-  }
+    } catch (error) {
+      console.error("Error deleting favourite: ", (error as Error).message);
+    }
+  }, [catImageId, handleDeleteItem, isPending, setFavourites]);
 
   return { isPending, handleDeleteFavourite };
 }

@@ -24,7 +24,7 @@ export function useGetFavourites(): UseGetFavouritesReturn {
   useEffect(() => {
     if (!isLoading && items.length) {
       if (setFavourites) {
-        setFavourites(items.map((item) => item));
+        setFavourites(items);
       }
     }
   }, [items, isLoading, setFavourites]);

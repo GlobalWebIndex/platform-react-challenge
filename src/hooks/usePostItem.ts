@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ParamsType } from "../services/Service";
 import { postItem } from "../services/postItem";
 
@@ -12,23 +12,36 @@ export function usePostItem<T, R>(
 ): IUsePostItem<T, R> {
   const [isPending, setIsPending] = useState(false);
 
-  const abortController = new AbortController();
-  async function saveItem(body: T): Promise<R> {
-    setIsPending(true);
-    try {
-      const response = await postItem<T, R>({
-        params,
-        signal: abortController.signal,
-        path,
-        body
-      });
-      setIsPending(false);
-      return response;
-    } catch (error) {
-      setIsPending(false);
-      throw error;
-    }
-  }
+  const abortControllerRef = useRef(new AbortController());
+
+  const saveItem = useCallback(
+    async (body: T): Promise<R> => {
+      setIsPending(true);
+      try {
+        const response = await postItem<T, R>({
+          params,
+          signal: abortControllerRef.current.signal,
+          path,
+          body
+        });
+        setIsPending(false);
+        return response;
+      } catch (error) {
+        setIsPending(false);
+        console.error("Error saving item: ", (error as Error).message);
+        throw error;
+      }
+    },
+    [params, path]
+  );
+
+  useEffect(() => {
+    const controller = abortControllerRef.current;
+
+    return (): void => {
+      controller.abort();
+    };
+  }, []);
 
   return {
     isPending,

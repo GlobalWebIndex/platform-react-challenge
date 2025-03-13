@@ -7,7 +7,9 @@ export function useEscapeClose(closeModalFn: () => void): void {
         closeModalFn();
       }
     }
+
     document.addEventListener("keydown", handleKeyDown);
+
     return (): void => {
       document.removeEventListener("keydown", handleKeyDown);
     };

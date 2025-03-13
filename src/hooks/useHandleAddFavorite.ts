@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { FavouriteBodyForSaving } from "../models/FavouriteBodyForSaving";
 import { usePostItem } from "./usePostItem";
 import { useFavouritesContext } from "./useFavouritesContext";
@@ -27,15 +27,17 @@ export function useHandleAddFavorite(
 
   const { favourites, setFavourites } = useFavouritesContext();
 
-  async function handleAddFavourite(): Promise<void> {
+  const handleAddFavourite = useCallback(async () => {
     if (!catImageId || isPending) return;
-    await saveItem({
-      image_id: catImageId,
-      sub_id: getUserId()
-    }).then((response) => {
+
+    try {
+      const response = await saveItem({
+        image_id: catImageId,
+        sub_id: getUserId()
+      });
       if (setFavourites) {
-        setFavourites([
-          ...favourites,
+        setFavourites((prev) => [
+          ...prev,
           {
             image_id: catImageId,
             id: response.id,
@@ -44,8 +46,10 @@ export function useHandleAddFavorite(
           }
         ]);
       }
-    });
-  }
+    } catch (error) {
+      console.error("Error saving favourite: ", (error as Error).message);
+    }
+  }, [catImageId, isPending, saveItem, setFavourites]);
 
   useEffect(() => {
     if (!favourites || !favourites.length || !catImageId) {

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 interface UseModalProps {
@@ -19,17 +19,20 @@ export function useModal({ url }: UseModalProps): UseModalReturn {
     null
   );
 
-  function closeModal(): void {
+  const openModal = useCallback(
+    (catImageId: string): void => {
+      setSelectedCatImageId(catImageId);
+      document.body.classList.add("noScroll");
+      navigate(`${url}/${catImageId}`);
+    },
+    [url, navigate]
+  );
+
+  const closeModal = useCallback((): void => {
     setSelectedCatImageId(null);
     document.body.classList.remove("noScroll");
     navigate(url);
-  }
-
-  function openModal(catImageId: string): void {
-    setSelectedCatImageId(catImageId);
-    document.body.classList.add("noScroll");
-    navigate(`${url}/${catImageId}`);
-  }
+  }, [url, navigate]);
 
   useEffect(() => {
     if (!id) return;

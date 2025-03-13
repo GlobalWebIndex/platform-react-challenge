@@ -36,7 +36,10 @@ export function useGetById<T>(
         setItem(response);
         setIsLoading(false);
       })
-      .catch(() => setIsLoading(false));
+      .catch((error) => {
+        console.error("Error fetching item: ", (error as Error).message);
+        setIsLoading(false);
+      });
 
     return (): void => {
       abortController.abort();
