@@ -7,9 +7,10 @@ import { useFavouritesContext } from "./useFavouritesContext";
 interface UseGetFavouritesReturn {
   items: Favourite[];
   isLoading: boolean;
+  isError: boolean;
 }
 export function useGetFavourites(): UseGetFavouritesReturn {
-  const { items, isLoading, setPath } = useGetItems<Favourite>("", {
+  const { items, isLoading, isError, setPath } = useGetItems<Favourite>("", {
     sub_id: getUserId()
   });
 
@@ -31,6 +32,7 @@ export function useGetFavourites(): UseGetFavouritesReturn {
 
   return {
     items,
-    isLoading
+    isLoading,
+    isError
   };
 }
