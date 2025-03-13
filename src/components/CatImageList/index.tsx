@@ -28,7 +28,7 @@ export const CatImageList = ({
         />
       ))}
       {isLoading &&
-        new Array(3).fill(0).map((__, idx) => <CustomPlaceholder key={idx} />)}
+        new Array(4).fill(0).map((__, idx) => <CustomPlaceholder key={idx} />)}
 
       {!isLoading && items.length > 0 && setDynamicParams && (
         <button

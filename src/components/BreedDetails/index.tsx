@@ -28,7 +28,7 @@ const BreedDetails = ({ breedId }: { breedId: string }): JSX.Element => {
     return (
       <article className={styles.BreedDetails}>
         <h3>Loading...</h3>
-        {new Array(3).fill(0).map((__) => (
+        {new Array(4).fill(0).map((__) => (
           <CustomPlaceholder />
         ))}
       </article>
