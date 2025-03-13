@@ -13,9 +13,10 @@ const CatImageCardNoErrorBoundary = ({
   catImage,
   onClickFunction
 }: CatImageCardProps): JSX.Element => {
-  if (catImage.id === "testing error") {
-    throw new Error("Testing error");
+  if (!catImage?.id) {
+    throw new Error("Cat image id is missing");
   }
+
   return (
     <LazyImage
       src={catImage.url}
