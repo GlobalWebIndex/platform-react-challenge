@@ -14,7 +14,7 @@ export const Navbar = ({ openMenu }: { openMenu: () => void }): JSX.Element => {
   }
 
   return (
-    <nav className={styles.navbar}>
+    <nav className={styles.navbar} data-testid="navbar">
       <button onClick={handleNavigateHome} className="noStylesButton">
         <img
           src="/cat-head-100.png"

@@ -21,6 +21,7 @@ const LandingPage = (): JSX.Element => {
         className={styles.LandingPage}
         aria-label="Cat Images"
         aria-hidden={selectedCatImageId ? true : false}
+        data-testid="landing-page"
       >
         <header>
           <h2>Cat Images</h2>

@@ -19,7 +19,7 @@ export const CatImageList = ({
   openModal
 }: CatImageListProps): JSX.Element => {
   return (
-    <section className={styles.CatImageList}>
+    <section className={styles.CatImageList} data-testid="cat-image-list">
       {items.map((item) => (
         <CatImageCard
           key={item.id}
