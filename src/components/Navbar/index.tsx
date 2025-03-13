@@ -6,7 +6,7 @@ import { useNavigate } from "react-router-dom";
 export const Navbar = ({ openMenu }: { openMenu: () => void }): JSX.Element => {
   const navigate = useNavigate();
 
-  function onClickFunction(): void {
+  function handleNavigateHome(): void {
     navigate("/");
   }
 
@@ -18,10 +18,9 @@ export const Navbar = ({ openMenu }: { openMenu: () => void }): JSX.Element => {
         aria-label="Cat head"
         className={styles.logo}
         onError={handleNonValidImage}
-        onClick={onClickFunction}
-        loading="lazy"
+        onClick={handleNavigateHome}
       />
-      <h1 className={styles.title} onClick={onClickFunction}>
+      <h1 className={styles.title} onClick={handleNavigateHome}>
         Cat Lover
       </h1>
       <img
@@ -31,7 +30,6 @@ export const Navbar = ({ openMenu }: { openMenu: () => void }): JSX.Element => {
         className={styles.menuIcon}
         onError={handleNonValidImage}
         onClick={openMenu}
-        loading="lazy"
       />
     </div>
   );
