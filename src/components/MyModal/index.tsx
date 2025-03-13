@@ -7,7 +7,7 @@ interface MyModalProps {
   children: React.ReactNode;
 }
 const MyModal = ({ closeModal, children }: MyModalProps): JSX.Element => {
-  const handleClick = (event: React.MouseEvent<HTMLDivElement>): void => {
+  const handleClick = (event: React.MouseEvent<HTMLDialogElement>): void => {
     event.preventDefault();
     closeModal();
   };
@@ -15,25 +15,28 @@ const MyModal = ({ closeModal, children }: MyModalProps): JSX.Element => {
   useEscapeClose(closeModal);
 
   return (
-    <div className={styles.modalOverlay} onClick={handleClick}>
+    <dialog className={styles.modalOverlay} open onClick={handleClick}>
       <div
         className={styles.modalContainer}
         onClick={(event) => event.stopPropagation()}
         role="dialog"
         aria-modal="true"
       >
-        <img
-          src="/close-rounded.svg"
-          alt="Close"
-          aria-label="Close"
-          role="button"
-          className={styles.closeIcon}
+        <button
+          className="noStylesButton"
           onClick={closeModal}
-          loading="lazy"
-        />
+          aria-label="Close"
+        >
+          <img
+            src="/close-rounded.svg"
+            alt="Close"
+            className={styles.closeIcon}
+            loading="lazy"
+          />
+        </button>
         {children}
       </div>
-    </div>
+    </dialog>
   );
 };
 
