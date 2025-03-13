@@ -5,6 +5,7 @@ import "./styles/global.scss";
 import { FavouritesProvider } from "./contexts/FavouritesProvider";
 import { ErrorBoundary } from "react-error-boundary";
 import { ErrorFallback } from "./components/ErrorFallback";
+import { BrowserRouter } from "react-router-dom";
 
 const app = document.getElementById("app");
 
@@ -15,7 +16,9 @@ if (!app) {
     <StrictMode>
       <ErrorBoundary FallbackComponent={ErrorFallback}>
         <FavouritesProvider>
-          <App />
+          <BrowserRouter>
+            <App />
+          </BrowserRouter>
         </FavouritesProvider>
       </ErrorBoundary>
     </StrictMode>

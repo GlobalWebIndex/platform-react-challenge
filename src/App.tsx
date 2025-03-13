@@ -1,5 +1,5 @@
 import { JSX, lazy, Suspense, useState } from "react";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import { useGetFavourites } from "./hooks/useGetFavourites";
 import { Navbar } from "./components/Navbar";
 import MyModal from "./components/MyModal";
@@ -23,32 +23,27 @@ const App = (): JSX.Element => {
   useCheckEnvFile();
   return (
     <>
-      <BrowserRouter>
-        <div className="AppContent" aria-hidden={openMenu}>
-          <Navbar openMenu={() => setOpenMenu(true)} />
-          <ErrorBoundary FallbackComponent={ErrorFallback}>
-            <Suspense fallback={<PageLoader />}>
-              <Routes>
-                <Route
-                  path="/"
-                  element={<Navigate to="/cat-images" replace />}
-                />
-                <Route path="/cat-images/:id?" element={<LandingPage />} />
-                <Route path="/cat-breeds/:id?" element={<CatBreeds />} />
-                {!hasRestrictionsInAPI() && (
-                  <Route path="/favourites/:id?" element={<Favourites />} />
-                )}
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </Suspense>
-          </ErrorBoundary>
-        </div>
-        {openMenu && (
-          <MyModal closeModal={() => setOpenMenu(false)}>
-            <NavbarMenu closeModal={() => setOpenMenu(false)} />
-          </MyModal>
-        )}
-      </BrowserRouter>
+      <section className="AppContent" aria-hidden={openMenu}>
+        <Navbar openMenu={() => setOpenMenu(true)} />
+        <ErrorBoundary FallbackComponent={ErrorFallback}>
+          <Suspense fallback={<PageLoader />}>
+            <Routes>
+              <Route path="/" element={<Navigate to="/cat-images" replace />} />
+              <Route path="/cat-images/:id?" element={<LandingPage />} />
+              <Route path="/cat-breeds/:id?" element={<CatBreeds />} />
+              {!hasRestrictionsInAPI() && (
+                <Route path="/favourites/:id?" element={<Favourites />} />
+              )}
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
+        </ErrorBoundary>
+      </section>
+      {openMenu && (
+        <MyModal closeModal={() => setOpenMenu(false)}>
+          <NavbarMenu closeModal={() => setOpenMenu(false)} />
+        </MyModal>
+      )}
     </>
   );
 };
