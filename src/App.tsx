@@ -7,6 +7,8 @@ import { NavbarMenu } from "./components/NavbarMenu";
 import PageLoader from "./components/PageLoader";
 import { ErrorFallback } from "./components/ErrorFallback";
 import { ErrorBoundary } from "react-error-boundary";
+import { useCheckEnvFile } from "./hooks/useCheckEnvFile";
+import { hasRestrictionsInAPI } from "./utils/helpers";
 
 const LandingPage = lazy(() => import("./pages/landing-page"));
 const CatBreeds = lazy(() => import("./pages/cat-breeds"));
@@ -18,6 +20,7 @@ const App = (): JSX.Element => {
 
   useGetFavourites();
 
+  useCheckEnvFile();
   return (
     <>
       <BrowserRouter>
@@ -32,7 +35,9 @@ const App = (): JSX.Element => {
                 />
                 <Route path="/cat-images/:id?" element={<LandingPage />} />
                 <Route path="/cat-breeds/:id?" element={<CatBreeds />} />
-                <Route path="/favourites/:id?" element={<Favourites />} />
+                {!hasRestrictionsInAPI() && (
+                  <Route path="/favourites/:id?" element={<Favourites />} />
+                )}
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
