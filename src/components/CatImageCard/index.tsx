@@ -29,11 +29,11 @@ const CatImageCardNoErrorBoundary = ({
 };
 const CatImageCard = (props: CatImageCardProps): JSX.Element => {
   return (
-    <div className={styles.CatImageCard}>
+    <article className={styles.CatImageCard}>
       <ErrorBoundary FallbackComponent={ErrorFallback}>
         <CatImageCardNoErrorBoundary {...props} />
       </ErrorBoundary>
-    </div>
+    </article>
   );
 };
 
