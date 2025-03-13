@@ -1,8 +1,11 @@
 .CatImageDetails {
   position: relative;
+  figure {
+    margin: 0;
+  }
 }
 
-.heartContainer {
+.heartButton {
   position: absolute;
   top: 1rem;
   right: 1rem;
@@ -12,8 +15,8 @@
   border: 1px solid lightgray;
   cursor: pointer;
 }
-.heartContainer:hover,
-.heartContainer:focus {
+.heartButton:hover,
+.heartButton:focus {
   background-color: lightgray;
 }
 
