@@ -14,10 +14,6 @@ export async function deleteItem({
   try {
     await service.deleteEntity({ signal });
   } catch (error) {
-    if ((error as Error).name === "AbortError") {
-      console.warn("Request was aborted");
-    } else {
-      console.error("Error fetching cat images: ", (error as Error).message);
-    }
+    console.error("Error fetching cat images: ", (error as Error).message);
   }
 }

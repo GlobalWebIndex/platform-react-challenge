@@ -14,16 +14,10 @@ export async function postItem<T, R>({
   body
 }: PostItemProps<T>): Promise<R> {
   const service = new Service<T, R>(path);
-
   try {
-    const response = await service.postEntity({ params, signal, body });
-    return response;
+    return await service.postEntity({ params, signal, body });
   } catch (error) {
-    if ((error as Error).name === "AbortError") {
-      console.warn("Request was aborted");
-    } else {
-      console.error("Error posting cat image: ", (error as Error).message);
-    }
+    console.error("Error posting cat image:", (error as Error).message);
     return {} as R;
   }
 }
