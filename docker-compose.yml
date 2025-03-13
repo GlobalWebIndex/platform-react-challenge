@@ -1,0 +1,15 @@
+services:
+  catlover:
+    container_name: cat-lover
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    image: cat-lover:latest
+    ports:
+      - "80:80"
+    networks:
+      - cat-lover-net
+    restart: unless-stopped
+
+networks:
+  cat-lover-net:
