@@ -39,16 +39,22 @@ export const LazyImage = ({
   return (
     <div className="lazy-image-wrapper">
       {!isLoaded && <CustomPlaceholder />}
-      <img
-        ref={imgRef}
-        data-src={src}
-        alt={alt}
-        aria-label={ariaLabel}
-        onError={handleNonValidImage}
-        onLoad={() => setIsLoaded(true)}
+      <button
         onClick={onClickFunction}
-        className={styles.image}
-      />
+        aria-label={ariaLabel}
+        className={`${styles.imageWrapper} noStylesButton`}
+      >
+        <img
+          ref={imgRef}
+          data-src={src}
+          alt={alt}
+          aria-label={ariaLabel}
+          onError={handleNonValidImage}
+          onLoad={() => setIsLoaded(true)}
+          // onClick={onClickFunction}
+          className={styles.image}
+        />
+      </button>
     </div>
   );
 };
