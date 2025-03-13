@@ -43,7 +43,7 @@ const CatImageDetails = ({
   if (!catImageId) {
     return <div>No image selected</div>;
   }
-  if (isLoading) {
+  if (isLoading || !item?.id) {
     return <CustomPlaceholder />;
   }
   return (
