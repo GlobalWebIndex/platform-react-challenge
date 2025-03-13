@@ -17,6 +17,6 @@ export async function fetchItems<T>({
     return response;
   } catch (error) {
     console.error("Error fetching cat images:", (error as Error).message);
-    return [];
+    throw error;
   }
 }
