@@ -22,7 +22,9 @@ const LandingPage = (): JSX.Element => {
         aria-label="Cat Images"
         aria-hidden={selectedCatImageId ? true : false}
       >
-        <h2>Cat Images</h2>
+        <header>
+          <h2>Cat Images</h2>
+        </header>
         {!isLoading && !isError && items.length === 0 && (
           <p>No cat images found. Please try again later.</p>
         )}

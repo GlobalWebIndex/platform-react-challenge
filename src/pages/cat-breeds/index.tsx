@@ -35,6 +35,9 @@ const CatBreeds = (): JSX.Element => {
 
   return (
     <main className={styles.CatBreeds}>
+      <header>
+        <h2>Cat Breeds</h2>
+      </header>
       <section
         className={styles.items}
         aria-label="Cat Breeds"

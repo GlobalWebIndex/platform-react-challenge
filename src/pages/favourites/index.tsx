@@ -20,7 +20,9 @@ const Favourites = (): JSX.Element => {
         aria-label="Favourites"
         aria-hidden={selectedCatImageId ? true : false}
       >
-        <h2>Favourites</h2>
+        <header>
+          <h2>Favourites</h2>
+        </header>
         {!isLoading && !isError && items.length === 0 && (
           <p>No favourites found.</p>
         )}
