@@ -16,8 +16,6 @@ const CatBreeds = (): JSX.Element => {
 
   const [selectedBreedId, setSelectedBreedId] = useState<string>("");
 
-  console.log("items: ", items);
-
   function closeModal(): void {
     setSelectedBreedId("");
     document.body.classList.remove("noScroll");
