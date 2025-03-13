@@ -23,10 +23,13 @@
 }
 
 .logo {
-  height: 100%;
+  height: calc($nav-height - 1rem);
   cursor: pointer;
 }
 
+.menuButton {
+  display: block;
+}
 .menuIcon {
   height: 2rem;
   margin-right: 0.5rem;
@@ -40,9 +43,10 @@
 .navItems {
   display: none;
 }
+
 @media (min-width: $desktop) {
-  .menuIcon {
-    display: none;
+  .menuButton {
+    display: none !important;
   }
 
   .navItems {

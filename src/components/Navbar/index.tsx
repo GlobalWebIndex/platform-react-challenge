@@ -1,37 +1,47 @@
 import { JSX } from "react";
 import styles from "./index.module.scss";
 import { handleNonValidImage, hasRestrictionsInAPI } from "../../utils/helpers";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 export const Navbar = ({ openMenu }: { openMenu: () => void }): JSX.Element => {
   const navigate = useNavigate();
+  const location = useLocation();
 
   function handleNavigateHome(): void {
-    navigate("/");
+    if (location.pathname !== "/cat-images") {
+      navigate("/");
+    }
   }
 
   return (
-    <div className={styles.navbar}>
-      <img
-        src="/cat-head-100.png"
-        alt="Logo"
-        aria-label="Logo"
-        className={styles.logo}
-        onError={handleNonValidImage}
-        onClick={handleNavigateHome}
-      />
+    <nav className={styles.navbar}>
+      <button onClick={handleNavigateHome} className="noStylesButton">
+        <img
+          src="/cat-head-100.png"
+          alt="Logo"
+          aria-label="Logo"
+          className={styles.logo}
+          onError={handleNonValidImage}
+        />
+      </button>
       <h1 className={styles.title} onClick={handleNavigateHome}>
         Cat Lover
       </h1>
-      <img
-        src="/menu.svg"
-        alt="Menu"
-        aria-label="Menu"
-        className={styles.menuIcon}
-        onError={handleNonValidImage}
+      <button
+        className={`noStylesButton ${styles.menuButton}`}
         onClick={openMenu}
-      />
-      <nav className={styles.navItems}>
+        aria-haspopup="true"
+        aria-expanded="false"
+      >
+        <img
+          src="/menu.svg"
+          alt="Menu"
+          aria-label="Menu"
+          className={styles.menuIcon}
+          onError={handleNonValidImage}
+        />
+      </button>
+      <div className={styles.navItems}>
         <Link to="/cat-images" role="menuitem">
           Cat Images
         </Link>
@@ -43,7 +53,7 @@ export const Navbar = ({ openMenu }: { openMenu: () => void }): JSX.Element => {
             Favourites
           </Link>
         )}
-      </nav>
-    </div>
+      </div>
+    </nav>
   );
 };
