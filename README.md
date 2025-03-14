@@ -291,6 +291,7 @@ Of course in the above with mocking functions (eg. from external libraries) and 
 - Decided to not add much main dependencies so I use, beside React, axios, react-router and react-error-boundary
 - Roboto fonts are installed locally and SCSS variables are used
 - For API calls via axios a class called Service is used with generics for reusability
+- Also, I set GitHub Actions and deployed the app on a remote server by pushing committed code on branch **feature/solution**.
 
 ### Improvements
 
@@ -305,6 +306,9 @@ Of course in the above with mocking functions (eg. from external libraries) and 
 - To use more accessibility enhancements
 - To improve SEO
 - Add debounce in buttons with 200-300ms delay to prevent for example multiple api calls (besides handling this in the service logic)
+- Add a react-toastify for better UX by informing the user on things like "Image has been saved to your Favourites" etc
+- Add a cache for example for Favourites, they can be saved in localStorage and reduce API calls
+- A search input could be added to search for breeds, this could be implemented with a debounce so it won't call the api on every key stroke but after some milliseconds from the last stroke.
 
 ### Project structure
 
