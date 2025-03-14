@@ -3,8 +3,7 @@ import { ParamsType } from "../services/Service";
 import { fetchItems } from "../services/fetchItems";
 
 const defaultParams: Partial<ParamsType> = {
-  page: 0,
-  order: "ASC"
+  page: 0
 };
 function delay(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -51,9 +50,10 @@ export function useGetItems<T>(
         console.error("Error fetching items: ", (error as Error).message);
         setIsError(true);
       } finally {
-        // If there are no items, wait for 1 second before setting isLoading to
+        // If there are no items, wait for 1.5 second before setting isLoading to
         // false to avoid flickering empty state
-        if (itemsLengthRef.current === 0) await delay(1000);
+        // This should investigated and be fixed for production
+        if (itemsLengthRef.current === 0) await delay(1500);
         setIsLoading(false);
       }
     },
