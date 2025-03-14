@@ -3,7 +3,7 @@ name: Deploy assignment app to Server
 on:
   push:
     branches:
-      - main
+      - feature/solution
 
 jobs:
   build-and-deploy:
