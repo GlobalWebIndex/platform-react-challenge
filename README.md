@@ -220,6 +220,8 @@ npm run cypress:run
 
 \*By keeping in mind your instructions: _Get creative as much as you want, we WILL appreciate it._
 
+**Note:** The main focus of this project was functionality, performance, and code quality. I did not spend much time on UI styling or fine-tuning the design. However, the structure allows for easy improvements in styling if needed.
+
 #### Part I
 
 _Create a React application for cat lovers which is going to build upon thecatapi.com and will have 3 views. The first view displays a list of 10 random cat images and a button to load more. Clicking on any of those images opens a modal view with the image and the information about the cat’s breed if available. This would be a link to the second view below - the breed detail. The modal should also contain a form to mark the image as your favourite (a part of the third view as well). Make sure you can copy-paste the URL of the modal and send it to your friends - they should see the same image as you can see._
