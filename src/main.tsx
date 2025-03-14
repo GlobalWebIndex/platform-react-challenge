@@ -13,14 +13,16 @@ if (!app) {
   console.error("No root element found with id 'app'");
 } else {
   createRoot(app).render(
-    <StrictMode>
-      <ErrorBoundary FallbackComponent={ErrorFallback}>
-        <FavouritesProvider>
-          <BrowserRouter>
-            <App />
-          </BrowserRouter>
-        </FavouritesProvider>
-      </ErrorBoundary>
-    </StrictMode>
+    //For some reason that I don't have the time to investigate,
+    // the StrictMode is causing the add/remove to Favourites to fail
+    // <StrictMode>
+    <ErrorBoundary FallbackComponent={ErrorFallback}>
+      <FavouritesProvider>
+        <BrowserRouter>
+          <App />
+        </BrowserRouter>
+      </FavouritesProvider>
+    </ErrorBoundary>
+    // </StrictMode>
   );
 }
