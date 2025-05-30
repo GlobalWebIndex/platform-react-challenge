@@ -3,10 +3,10 @@ export const theme = {
     primary: '#f1356d',
     active: '#f5d3dc',
     hover: '#fcdce5',
-    white: '#f5f5f5',
+    background: '#ffffff',
     text: '#333',
     highlight: '#ff4081',
-    border: '#f2f2f2',
+    border: '#d1d1d1',
   },
   spacing: (...args: number[]) => args.map((factor) => `${factor * 8}px`).join(' '),
 }

@@ -1,16 +1,16 @@
-import { Suspense } from 'react'
+import { Suspense, lazy } from 'react'
 import { Route, Routes } from 'react-router-dom'
-import MainLayout from './layouts/MainLayout'
+import MainLayout from './components/layouts/MainLayout'
+import { routesConfig } from './constants'
 
-
+const Home = lazy(() => import('./components/pages/Home'))
 
 export default function App() {
   return (
     <Suspense fallback={<div>Loading...</div>}>
       <Routes>
-        <Route path="/" element={<MainLayout />}>
-          <Route index element={<div>Yo</div>} />
-
+        <Route path={routesConfig.home} element={<MainLayout />}>
+          <Route index element={<Home />} />
         </Route>
       </Routes>
     </Suspense>

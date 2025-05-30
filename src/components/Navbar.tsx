@@ -2,12 +2,18 @@ import { Link, useLocation } from 'react-router-dom'
 import styled from '@emotion/styled'
 
 import { theme } from '../theme'
+import { routesConfig } from '../constants'
+import { createShouldForwardProp } from '../utils/emotionUtils'
+
+const shouldForwardProp = createShouldForwardProp(['active'])
 
 const Nav = styled.nav`
-  padding: ${theme.spacing(1.25, 3)};
+  padding: ${theme.spacing(2, 0)};
+  margin: ${theme.spacing(0, 3)};
   display: flex;
   align-items: center;
   border-bottom: 1px solid ${theme.colors.border};
+  background-color: ${theme.colors.background};
 `
 
 const LinksWrapper = styled.div`
@@ -20,9 +26,11 @@ const NavbarHeader = styled(Link)`
   text-decoration: none;
 `
 
-const StyledLink = styled(Link)<{ active: boolean }>`
+const StyledLink = styled(Link, {
+  shouldForwardProp,
+})<{ active: boolean }>`
   margin-left: ${theme.spacing(2)};
-  color: ${({ active }) => (active ? theme.colors.white : theme.colors.text)};
+  color: ${({ active }) => (active ? theme.colors.background : theme.colors.text)};
   padding: ${theme.spacing(1.5)};
   background: ${({ active }) => (active ? theme.colors.primary : 'none')};
   border-radius: 10px;
@@ -38,15 +46,15 @@ export default function Navbar() {
 
   return (
     <Nav>
-      <NavbarHeader to="/">The Cat Lover</NavbarHeader>
+      <NavbarHeader to={routesConfig.home}>The Cat Lover</NavbarHeader>
       <LinksWrapper>
-        <StyledLink to="/" active={location.pathname === '/'}>
+        <StyledLink to={routesConfig.home} active={location.pathname === '/'}>
           Home
         </StyledLink>
-        <StyledLink to="/breeds" active={location.pathname.startsWith('/breeds')}>
+        <StyledLink to={routesConfig.breeds} active={location.pathname.startsWith('/breeds')}>
           Breeds
         </StyledLink>
-        <StyledLink to="/favourites" active={location.pathname === '/favourites'}>
+        <StyledLink to={routesConfig.favourites} active={location.pathname === '/favourites'}>
           Favourites
         </StyledLink>
       </LinksWrapper>

@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router-dom'
-import Navbar from '../components/Navbar'
+import Navbar from '../Navbar'
 import styled from '@emotion/styled'
+import { theme } from '../../theme'
 
 const Layout = styled.div`
   display: flex;
@@ -9,9 +10,11 @@ const Layout = styled.div`
 `
 
 const Content = styled.main`
-  flex: 1;
-  padding: 1rem;
-  background-color: #f9f9f9;
+  padding: ${theme.spacing(3)};
+  background-color: ${theme.colors.background};
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 `
 
 export default function MainLayout() {
