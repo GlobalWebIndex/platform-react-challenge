@@ -18,6 +18,11 @@ export const endpoints = {
   Favourites: 'v1/favourites',
 }
 
-export const genericErrorMessage = 'Something went wrong, please refresh the page!'
 export const abortErrorName = 'AbortError'
-export const apiErrorMessage = 'Could not fetch the data for that resource'
+
+export const ErrorMessages = {
+  generic: 'Something went wrong, please refresh the page!',
+  abort: 'Request was aborted',
+  apiFetch: 'Could not fetch the data for that resource',
+  apiUpdate: 'Failed to update favourite',
+}

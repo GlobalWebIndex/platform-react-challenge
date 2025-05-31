@@ -18,6 +18,13 @@ const Button = styled.button`
   &:hover {
     opacity: 0.8;
   }
+
+  &:disabled {
+    cursor: not-allowed;
+    &:hover {
+      opacity: 1;
+    }
+  }
 `
 
 type TCustomButtonProps = {

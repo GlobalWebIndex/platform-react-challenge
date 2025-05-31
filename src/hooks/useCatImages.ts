@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { getDataAPI } from '../api'
-import { catsToFetchLimit, endpoints, genericErrorMessage, abortErrorName } from '../constants'
+import { getDataApi } from '../api'
+import { catsToFetchLimit, endpoints, abortErrorName, ErrorMessages } from '../constants'
 import type { TCatImages } from '../@types'
 
 const useCatImages = () => {
@@ -15,18 +15,18 @@ const useCatImages = () => {
     const abortController = new AbortController()
     setLoading(true)
 
-    getDataAPI<TCatImages>(endpoints.ImageSearch, abortController.signal, {
+    getDataApi<TCatImages>(endpoints.ImageSearch, abortController.signal, {
       limit: catsToFetchLimit,
       page,
     })
       .then((res) => {
         if (res instanceof Error) {
-          if (res.name !== abortErrorName) setError(genericErrorMessage)
+          if (res.name !== abortErrorName) setError(ErrorMessages.generic)
         } else {
           setCatImages((prev) => [...prev, ...res])
         }
       })
-      .catch(() => setError(genericErrorMessage))
+      .catch(() => setError(ErrorMessages.generic))
       .finally(() => {
         setLoading(false)
       })

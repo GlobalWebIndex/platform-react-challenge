@@ -6,11 +6,14 @@ export type TRoutesConfig = {
 
 export type TCatId = string
 export type TCatUrl = string
+export type TFavouriteId = number
 
 export type TBreed = {
   id: string
   name: string
 }
+
+export type TBreeds = TBreed[]
 
 export type TCategory = {
   id: number
@@ -34,6 +37,7 @@ export type TFavourite = {
     url: TCatUrl
   }
   image_id: TCatId
+  id: TFavouriteId
 }
 
 export type TFavourites = TFavourite[]

@@ -9,7 +9,7 @@ import CustomButton from '../common/CustomButton'
 
 const GridContainer = styled.div`
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   grid-gap: ${theme.spacing(1.5)};
 `
 
@@ -19,8 +19,6 @@ const Home: FC = () => {
 
   return (
     <>
-      {loading && <p>Loading...</p>}
-      {error && <p>{error}</p>}
       {catImages.length > 0 && (
         <>
           <GridContainer>
@@ -37,6 +35,8 @@ const Home: FC = () => {
           <CustomButton text="Load more" onClick={loadMore} disabled={loading} />
         </>
       )}
+      {loading && <p>Loading...</p>}
+      {error && <p>{error}</p>}
     </>
   )
 }

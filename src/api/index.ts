@@ -1,6 +1,7 @@
-import { apiErrorMessage, endpoints, genericErrorMessage } from '../constants'
+import { TCatId, TFavouriteId } from '../@types'
+import { endpoints, ErrorMessages } from '../constants'
 
-export const getDataAPI = async <T>(
+export const getDataApi = async <T>(
   url: string,
   signal: AbortSignal,
   params?: Record<string, string | number>
@@ -21,45 +22,45 @@ export const getDataAPI = async <T>(
       signal,
     })
     if (!res.ok) {
-      throw Error(apiErrorMessage)
+      throw Error(ErrorMessages.apiFetch)
     }
     return await res.json()
   } catch (error) {
     if (error instanceof Error) {
       return error
     }
-    return new Error(genericErrorMessage)
+    return new Error(ErrorMessages.generic)
   }
 }
 
-export const deleteFavouriteAPI = (favouriteId: number) =>
+export const deleteFavouriteApi = async (favouriteId: TFavouriteId) =>
   fetch(`${endpoints.API}/${endpoints.Favourites}/${favouriteId}`, {
     method: 'DELETE',
     headers: {
-      'x-api-key': import.meta.env.REACT_APP_API_KEY as string,
+      'x-api-key': import.meta.env.VITE_API_KEY as string,
     },
   })
     .then((res) => {
       if (!res.ok) {
-        throw Error(apiErrorMessage)
+        throw Error(ErrorMessages.apiFetch)
       }
       return res.json()
     })
     .then((data) => data)
     .catch((error) => error)
 
-export const addFavouriteAPI = (catId: string) =>
+export const addFavouriteApi = async (catId: TCatId) =>
   fetch(`${endpoints.API}/${endpoints.Favourites}`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'x-api-key': import.meta.env.REACT_APP_API_KEY as string,
+      'x-api-key': import.meta.env.VITE_API_KEY as string,
     },
     body: JSON.stringify({ image_id: catId }),
   })
     .then((res) => {
       if (!res.ok) {
-        throw Error(apiErrorMessage)
+        throw Error(ErrorMessages.apiFetch)
       }
       return res.json()
     })
