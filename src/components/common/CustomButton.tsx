@@ -8,7 +8,7 @@ const Button = styled.button`
   border: none;
   color: ${theme.colors.background};
   padding: ${theme.spacing(2)};
-  margin: ${theme.spacing(2, 0)};
+  margin: ${theme.spacing(2, 0, 0, 0)};
   border-radius: 8px;
   cursor: pointer;
   font-size: 16px;
@@ -16,7 +16,7 @@ const Button = styled.button`
   width: 220px;
 
   &:hover {
-    background: ${theme.colors.hover};
+    opacity: 0.8;
   }
 `
 

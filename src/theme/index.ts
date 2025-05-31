@@ -4,9 +4,13 @@ export const theme = {
     active: '#f5d3dc',
     hover: '#fcdce5',
     background: '#ffffff',
-    text: '#333',
+    text: {
+      dark: '#333333',
+      light: '#ffffff',
+    },
     highlight: '#ff4081',
     border: '#d1d1d1',
+    overlay: '#00000080',
   },
   spacing: (...args: number[]) => args.map((factor) => `${factor * 8}px`).join(' '),
 }

@@ -1,21 +1,22 @@
-import { TCatImages } from '../@types'
 import { apiErrorMessage, endpoints, genericErrorMessage } from '../constants'
 
-export const getDataAPI = async (
+export const getDataAPI = async <T>(
   url: string,
-  params: Record<string, string | number>,
-  signal: AbortSignal
-): Promise<Error | TCatImages> => {
+  signal: AbortSignal,
+  params?: Record<string, string | number>
+): Promise<Error | T> => {
   const fullUrl = new URL(url, endpoints.API)
 
-  Object.entries(params).forEach(([key, value]) => {
-    fullUrl.searchParams.set(key, value.toString())
-  })
+  if (params) {
+    Object.entries(params).forEach(([key, value]) => {
+      fullUrl.searchParams.set(key, value.toString())
+    })
+  }
 
   try {
     const res = await fetch(fullUrl.toString(), {
       headers: {
-        'x-api-key': import.meta.env.REACT_APP_API_KEY as string,
+        'x-api-key': import.meta.env.VITE_API_KEY as string,
       },
       signal,
     })

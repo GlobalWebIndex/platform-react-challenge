@@ -1,10 +1,11 @@
 import { FC } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import styled from '@emotion/styled'
-import useGetCatImages from '../../hooks/usePaginatedCatImages'
+
+import useCatImages from '../../hooks/useCatImages'
 import { theme } from '../../theme'
 import CatImage from '../common/CatImage'
 import CustomButton from '../common/CustomButton'
-import { Link } from 'react-router-dom'
 
 const GridContainer = styled.div`
   display: grid;
@@ -13,22 +14,29 @@ const GridContainer = styled.div`
 `
 
 const Home: FC = () => {
-  const { data, loading, error, loadMore } = useGetCatImages()
+  const location = useLocation()
+  const { catImages, loading, error, loadMore } = useCatImages()
 
   return (
     <>
       {loading && <p>Loading...</p>}
       {error && <p>{error}</p>}
-      {data.length > 0 && (
-        <GridContainer>
-          {data.map((cat) => (
-            <Link key={cat.id} to={`/cat/${cat.id}`}>
-              <CatImage imgSrc={cat.url} catId={cat.id} />
-            </Link>
-          ))}
-        </GridContainer>
+      {catImages.length > 0 && (
+        <>
+          <GridContainer>
+            {catImages.map((catImg) => (
+              <Link
+                key={catImg.id}
+                to={`/cat/${catImg.id}`}
+                state={{ backgroundLocation: location }}
+              >
+                <CatImage imgSrc={catImg.url} catId={catImg.id} />
+              </Link>
+            ))}
+          </GridContainer>
+          <CustomButton text="Load more" onClick={loadMore} disabled={loading} />
+        </>
       )}
-      <CustomButton text="Load more" onClick={loadMore} disabled={loading} />
     </>
   )
 }

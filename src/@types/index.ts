@@ -27,3 +27,13 @@ export type TCatImage = {
 }
 
 export type TCatImages = TCatImage[]
+
+export type TFavourite = {
+  image: {
+    id: TCatId
+    url: TCatUrl
+  }
+  image_id: TCatId
+}
+
+export type TFavourites = TFavourite[]

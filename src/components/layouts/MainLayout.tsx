@@ -1,5 +1,5 @@
 import { Outlet } from 'react-router-dom'
-import Navbar from '../Navbar'
+import Navbar from '../common/Navbar'
 import styled from '@emotion/styled'
 import { theme } from '../../theme'
 

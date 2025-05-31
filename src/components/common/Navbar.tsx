@@ -1,9 +1,9 @@
 import { Link, useLocation } from 'react-router-dom'
 import styled from '@emotion/styled'
 
-import { theme } from '../theme'
-import { routesConfig } from '../constants'
-import { createShouldForwardProp } from '../utils/emotionUtils'
+import { theme } from '../../theme'
+import { routesConfig } from '../../constants'
+import { createShouldForwardProp } from '../../utils/emotionUtils'
 
 const shouldForwardProp = createShouldForwardProp(['active'])
 
@@ -30,7 +30,7 @@ const StyledLink = styled(Link, {
   shouldForwardProp,
 })<{ active: boolean }>`
   margin-left: ${theme.spacing(2)};
-  color: ${({ active }) => (active ? theme.colors.background : theme.colors.text)};
+  color: ${({ active }) => (active ? theme.colors.text.light : theme.colors.text.dark)};
   padding: ${theme.spacing(1.5)};
   background: ${({ active }) => (active ? theme.colors.primary : 'none')};
   border-radius: 10px;
