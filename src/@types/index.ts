@@ -18,6 +18,9 @@ export type TBreed = {
   id: TBreedId
   name: string
   description: string
+  image: {
+    url: string
+  }
 }
 
 export type TBreeds = TBreed[]
