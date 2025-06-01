@@ -12,7 +12,8 @@ export const theme = {
     border: '#d1d1d1',
     overlay: '#00000080',
   },
-  spacing: (...args: number[]) => args.map((factor) => `${factor * 8}px`).join(' '),
+  spacing: (...args: number[]) =>
+    args.map((factor) => `${factor * 8}px`).join(' '),
 }
 
 export type AppTheme = typeof theme

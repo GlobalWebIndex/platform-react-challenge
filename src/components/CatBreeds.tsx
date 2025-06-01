@@ -1,11 +1,11 @@
 import { FC } from 'react'
 import { useLocation, Link } from 'react-router-dom'
 import styled from '@emotion/styled'
-import { TBreeds } from '../../@types'
-import { theme } from '../../theme'
+import { TBreeds } from '../@types'
+import { theme } from '../theme'
 
 const CatBreedsWrapper = styled.div`
-  margin: ${theme.spacing(1, 0, 0, 0)};
+  margin-top: ${theme.spacing(1)};
 `
 
 type TCatBreedsProps = {
@@ -23,7 +23,11 @@ const CatBreeds: FC<TCatBreedsProps> = ({ breeds }) => {
     <CatBreedsWrapper>
       <strong>Breeds: </strong>
       {breeds.map((breed) => (
-        <Link to={`/breed/${breed.id}`} state={{ backgroundLocation: location }} key={breed.id}>
+        <Link
+          to={`/breed/${breed.id}`}
+          state={{ backgroundLocation: location }}
+          key={breed.id}
+        >
           {breed.name}
         </Link>
       ))}

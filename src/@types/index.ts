@@ -1,4 +1,9 @@
-export type TRoute = '/' | '/breeds' | '/favourites' | '/cat/:catId' | '/breed/:breedId'
+export type TRoute =
+  | '/'
+  | '/breeds'
+  | '/favourites'
+  | '/cat/:catId'
+  | '/breed/:breedId'
 
 export type TRoutesConfig = {
   [key in string]: TRoute
@@ -7,10 +12,12 @@ export type TRoutesConfig = {
 export type TCatId = string
 export type TCatUrl = string
 export type TFavouriteId = number
+export type TBreedId = string
 
 export type TBreed = {
-  id: string
+  id: TBreedId
   name: string
+  description: string
 }
 
 export type TBreeds = TBreed[]

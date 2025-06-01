@@ -1,28 +1,31 @@
 import { useEffect, useState } from 'react'
 import { TCatId, TCatImage } from '../@types'
-import { abortErrorName, endpoints, ErrorMessages } from '../constants'
+import { abortErrorName, endpoints, errorMessages } from '../constants'
 import { getDataApi } from '../api'
 
 const useCatImage = (catId: TCatId) => {
   const [catImage, setCatImage] = useState<TCatImage | null>(null)
-  const [loading, setLoading] = useState(true)
+  const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     const abortController = new AbortController()
-    setLoading(true)
+    setIsLoading(true)
 
-    getDataApi<TCatImage>(`${endpoints.CatImage}/${catId}`, abortController.signal)
+    getDataApi<TCatImage>(
+      `${endpoints.CatImage}/${catId}`,
+      abortController.signal
+    )
       .then((res) => {
         if (res instanceof Error) {
-          if (res.name !== abortErrorName) setError(ErrorMessages.generic)
+          if (res.name !== abortErrorName) setError(errorMessages.generic)
         } else {
           setCatImage(res)
         }
       })
-      .catch(() => setError(ErrorMessages.generic))
+      .catch(() => setError(errorMessages.generic))
       .finally(() => {
-        setLoading(false)
+        setIsLoading(false)
       })
 
     return () => {
@@ -30,7 +33,7 @@ const useCatImage = (catId: TCatId) => {
     }
   }, [catId])
 
-  return { catImage, loading, error }
+  return { catImage, isLoading, error }
 }
 
 export default useCatImage

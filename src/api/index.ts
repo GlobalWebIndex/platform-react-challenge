@@ -1,5 +1,5 @@
 import { TCatId, TFavouriteId } from '../@types'
-import { endpoints, ErrorMessages } from '../constants'
+import { endpoints, errorMessages } from '../constants'
 
 export const getDataApi = async <T>(
   url: string,
@@ -22,14 +22,14 @@ export const getDataApi = async <T>(
       signal,
     })
     if (!res.ok) {
-      throw Error(ErrorMessages.apiFetch)
+      throw Error(errorMessages.apiFetch)
     }
     return await res.json()
   } catch (error) {
     if (error instanceof Error) {
       return error
     }
-    return new Error(ErrorMessages.generic)
+    return new Error(errorMessages.generic)
   }
 }
 
@@ -42,7 +42,7 @@ export const deleteFavouriteApi = async (favouriteId: TFavouriteId) =>
   })
     .then((res) => {
       if (!res.ok) {
-        throw Error(ErrorMessages.apiFetch)
+        throw Error(errorMessages.apiFetch)
       }
       return res.json()
     })
@@ -60,7 +60,7 @@ export const addFavouriteApi = async (catId: TCatId) =>
   })
     .then((res) => {
       if (!res.ok) {
-        throw Error(ErrorMessages.apiFetch)
+        throw Error(errorMessages.apiFetch)
       }
       return res.json()
     })

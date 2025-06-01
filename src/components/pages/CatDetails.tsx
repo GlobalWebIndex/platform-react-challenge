@@ -4,12 +4,12 @@ import styled from '@emotion/styled'
 
 import useCatImage from '../../hooks/useCatImage'
 import { TCatId } from '../../@types'
-import CatImage from '../common/CatImage'
+import CatImage from '../CatImage'
 import CustomButton from '../common/CustomButton'
 import useFavourites from '../../hooks/useFavourites'
 import { addFavouriteApi, deleteFavouriteApi } from '../../api'
-import { ErrorMessages } from '../../constants'
-import CatBreeds from '../common/CatBreeds'
+import { errorMessages } from '../../constants'
+import CatBreeds from '../CatBreeds'
 
 const CatDetailsWrapper = styled.div`
   display: flex;
@@ -21,16 +21,18 @@ const CatDetailsWrapper = styled.div`
 const CatDetails = () => {
   const { catId } = useParams() as { catId: TCatId }
 
-  const { catImage, loading, error } = useCatImage(catId)
+  const { catImage, isLoading, error } = useCatImage(catId)
   const {
     favourites,
-    loading: isLoadingFavourite,
+    isLoading: isLoadingFavourite,
     error: errorFavourite,
     refetchFavourites,
   } = useFavourites(catId)
 
   const [isUpdatingFavourite, setIsUpdatingFavourite] = useState(false)
-  const [updateFavouriteError, setUpdateFavouriteError] = useState<string | null>(null)
+  const [updateFavouriteError, setUpdateFavouriteError] = useState<
+    string | null
+  >(null)
 
   const isFavourite = favourites.length === 1
 
@@ -46,14 +48,14 @@ const CatDetails = () => {
         if (res.message === 'SUCCESS') {
           refetchFavourites(catId)
         } else {
-          throw new Error(ErrorMessages.apiUpdate)
+          throw new Error(errorMessages.apiUpdate)
         }
       })
       .catch((error) => {
         if (error instanceof Error) {
           setUpdateFavouriteError(error.message)
         } else {
-          setUpdateFavouriteError(ErrorMessages.generic)
+          setUpdateFavouriteError(errorMessages.generic)
         }
       })
       .finally(() => {
@@ -68,7 +70,9 @@ const CatDetails = () => {
   } else if (updateFavouriteError) {
     buttonMessage = updateFavouriteError
   } else {
-    buttonMessage = isFavourite ? 'Remove from favourites' : 'Add as a favourite'
+    buttonMessage = isFavourite
+      ? 'Remove from favourites'
+      : 'Add as a favourite'
   }
 
   const displayFavouriteButton = !errorFavourite
@@ -77,7 +81,7 @@ const CatDetails = () => {
 
   return (
     <>
-      {loading && <p>Loading...</p>}
+      {isLoading && <p>Loading...</p>}
       {error && <p>{error}</p>}
       {catImage && (
         <CatDetailsWrapper>

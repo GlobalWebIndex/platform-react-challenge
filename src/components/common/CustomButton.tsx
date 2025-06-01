@@ -33,7 +33,11 @@ type TCustomButtonProps = {
   disabled?: boolean
 }
 
-const CustomButton: FC<TCustomButtonProps> = ({ text, onClick, disabled = false }) => {
+const CustomButton: FC<TCustomButtonProps> = ({
+  text,
+  onClick,
+  disabled = false,
+}) => {
   return (
     <Button onClick={onClick} disabled={disabled}>
       {text}

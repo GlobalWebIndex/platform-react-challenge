@@ -9,6 +9,7 @@ export const routesConfig = {
 } as TRoutesConfig
 
 export const catsToFetchLimit = 10
+export const breedsToFetchLimit = 8
 
 export const endpoints = {
   API: 'https://api.thecatapi.com',
@@ -20,7 +21,7 @@ export const endpoints = {
 
 export const abortErrorName = 'AbortError'
 
-export const ErrorMessages = {
+export const errorMessages = {
   generic: 'Something went wrong, please refresh the page!',
   abort: 'Request was aborted',
   apiFetch: 'Could not fetch the data for that resource',

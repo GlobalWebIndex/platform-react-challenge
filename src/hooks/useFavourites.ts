@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react'
 import { TCatId, TFavourites } from '../@types'
-import { endpoints, abortErrorName, ErrorMessages } from '../constants'
+import { endpoints, abortErrorName, errorMessages } from '../constants'
 import { getDataApi } from '../api'
 
 const useFavourites = (catId?: TCatId) => {
   const [favourites, setFavourites] = useState<TFavourites>([])
-  const [loading, setLoading] = useState(true)
+  const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
   const fetchFavourites = (id?: TCatId): (() => void) => {
     const abortController = new AbortController()
-    setLoading(true)
+    setIsLoading(true)
     setError(null)
 
     const apiParams = [
@@ -22,14 +22,14 @@ const useFavourites = (catId?: TCatId) => {
     getDataApi<TFavourites>(...apiParams)
       .then((res) => {
         if (res instanceof Error) {
-          if (res.name !== abortErrorName) setError(ErrorMessages.generic)
+          if (res.name !== abortErrorName) setError(errorMessages.generic)
         } else {
           setFavourites(res)
         }
       })
-      .catch(() => setError(ErrorMessages.generic))
+      .catch(() => setError(errorMessages.generic))
       .finally(() => {
-        setLoading(false)
+        setIsLoading(false)
       })
 
     return () => {
@@ -43,7 +43,7 @@ const useFavourites = (catId?: TCatId) => {
     return cleanup
   }, [catId])
 
-  return { favourites, loading, error, refetchFavourites: fetchFavourites }
+  return { favourites, isLoading, error, refetchFavourites: fetchFavourites }
 }
 
 export default useFavourites

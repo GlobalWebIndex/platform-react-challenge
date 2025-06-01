@@ -30,14 +30,16 @@ const StyledLink = styled(Link, {
   shouldForwardProp,
 })<{ active: boolean }>`
   margin-left: ${theme.spacing(2)};
-  color: ${({ active }) => (active ? theme.colors.text.light : theme.colors.text.dark)};
+  color: ${({ active }) =>
+    active ? theme.colors.text.light : theme.colors.text.dark};
   padding: ${theme.spacing(1.5)};
   background: ${({ active }) => (active ? theme.colors.primary : 'none')};
   border-radius: 10px;
   text-decoration: none;
 
   &:hover {
-    background: ${({ active }) => (active ? theme.colors.primary : theme.colors.hover)};
+    background: ${({ active }) =>
+      active ? theme.colors.primary : theme.colors.hover};
   }
 `
 
@@ -51,10 +53,16 @@ export default function Navbar() {
         <StyledLink to={routesConfig.home} active={location.pathname === '/'}>
           Home
         </StyledLink>
-        <StyledLink to={routesConfig.breeds} active={location.pathname.startsWith('/breeds')}>
+        <StyledLink
+          to={routesConfig.breeds}
+          active={location.pathname.startsWith('/breeds')}
+        >
           Breeds
         </StyledLink>
-        <StyledLink to={routesConfig.favourites} active={location.pathname === '/favourites'}>
+        <StyledLink
+          to={routesConfig.favourites}
+          active={location.pathname === '/favourites'}
+        >
           Favourites
         </StyledLink>
       </LinksWrapper>
