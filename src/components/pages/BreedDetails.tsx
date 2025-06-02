@@ -1,10 +1,11 @@
 import { FC } from 'react'
-import { useLocation, useParams } from 'react-router-dom'
+import { useLocation, useParams, Link } from 'react-router-dom'
+
 import { TBreedId } from '../../@types'
 import useBreed from '../../hooks/useBreed'
 import GridContainer from '../common/GridContainer'
+import Loader from '../common/Loader'
 import CatImage from '../CatImage'
-import { Link } from 'react-router-dom'
 
 const BreedDetails: FC = () => {
   const location = useLocation()
@@ -16,7 +17,7 @@ const BreedDetails: FC = () => {
 
   return (
     <div>
-      {isLoading && <p>Loading...</p>}
+      {isLoading && <Loader size="lg" />}
       {error && <p>{error}</p>}
       <h2>{breedImages[0]?.breeds[0].name || ''}</h2>
       <GridContainer>

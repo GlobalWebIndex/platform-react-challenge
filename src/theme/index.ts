@@ -1,8 +1,7 @@
 export const theme = {
-  colors: {
+  palette: {
     primary: '#f1356d',
-    active: '#f5d3dc',
-    hover: '#fcdce5',
+    secondary: '#fcdce5',
     background: '#ffffff',
     text: {
       dark: '#333333',

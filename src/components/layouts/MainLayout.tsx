@@ -11,7 +11,7 @@ const Layout = styled.div`
 
 const Content = styled.main`
   padding: ${theme.spacing(3)};
-  background-color: ${theme.colors.background};
+  background-color: ${theme.palette.background};
   display: flex;
   flex-direction: column;
   align-items: center;

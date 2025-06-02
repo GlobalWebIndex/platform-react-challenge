@@ -2,14 +2,15 @@ import { useState } from 'react'
 import { useParams } from 'react-router-dom'
 import styled from '@emotion/styled'
 
-import useCatImage from '../../hooks/useCatImage'
 import { TCatId } from '../../@types'
-import CatImage from '../CatImage'
-import CustomButton from '../common/CustomButton'
+import useCatImage from '../../hooks/useCatImage'
 import useFavourites from '../../hooks/useFavourites'
+import CustomButton from '../common/CustomButton'
+import Loader from '../common/Loader'
+import CatImage from '../CatImage'
+import CatBreeds from '../CatBreeds'
 import { addFavouriteApi, deleteFavouriteApi } from '../../api'
 import { errorMessages } from '../../constants'
-import CatBreeds from '../CatBreeds'
 
 const CatDetailsWrapper = styled.div`
   display: flex;
@@ -63,14 +64,14 @@ const CatDetails = () => {
       })
   }
 
-  let buttonMessage
+  let buttonContent
 
   if (isUpdatingFavourite || isLoadingFavourite) {
-    buttonMessage = 'Loading...'
+    buttonContent = <Loader />
   } else if (updateFavouriteError) {
-    buttonMessage = updateFavouriteError
+    buttonContent = updateFavouriteError
   } else {
-    buttonMessage = isFavourite
+    buttonContent = isFavourite
       ? 'Remove from favourites'
       : 'Add as a favourite'
   }
@@ -81,7 +82,7 @@ const CatDetails = () => {
 
   return (
     <>
-      {isLoading && <p>Loading...</p>}
+      {isLoading && <Loader size="lg" />}
       {error && <p>{error}</p>}
       {catImage && (
         <CatDetailsWrapper>
@@ -89,12 +90,13 @@ const CatDetails = () => {
           <CatBreeds breeds={catImage.breeds || []} />
           {displayFavouriteButton && (
             <CustomButton
-              text={buttonMessage}
               onClick={() => {
                 handleUpdateFavourite()
               }}
               disabled={isButtonDisabled}
-            />
+            >
+              {buttonContent}
+            </CustomButton>
           )}
         </CatDetailsWrapper>
       )}

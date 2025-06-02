@@ -5,15 +5,15 @@ import { theme } from '../../theme'
 import { routesConfig } from '../../constants'
 import { createShouldForwardProp } from '../../utils/emotionUtils'
 
-const shouldForwardProp = createShouldForwardProp(['active'])
+const shouldForwardProp = createShouldForwardProp(['isActive'])
 
 const Nav = styled.nav`
   padding: ${theme.spacing(2, 0)};
   margin: ${theme.spacing(0, 3)};
   display: flex;
   align-items: center;
-  border-bottom: 1px solid ${theme.colors.border};
-  background-color: ${theme.colors.background};
+  border-bottom: 1px solid ${theme.palette.border};
+  background-color: ${theme.palette.background};
 `
 
 const LinksWrapper = styled.div`
@@ -21,25 +21,25 @@ const LinksWrapper = styled.div`
 `
 
 const NavbarHeader = styled(Link)`
-  color: ${theme.colors.primary};
+  color: ${theme.palette.primary};
   font-size: 25px;
   text-decoration: none;
 `
 
 const StyledLink = styled(Link, {
   shouldForwardProp,
-})<{ active: boolean }>`
+})<{ isActive: boolean }>`
   margin-left: ${theme.spacing(2)};
-  color: ${({ active }) =>
-    active ? theme.colors.text.light : theme.colors.text.dark};
+  color: ${({ isActive }) =>
+    isActive ? theme.palette.text.light : theme.palette.text.dark};
   padding: ${theme.spacing(1.5)};
-  background: ${({ active }) => (active ? theme.colors.primary : 'none')};
+  background: ${({ isActive }) => (isActive ? theme.palette.primary : 'none')};
   border-radius: 10px;
   text-decoration: none;
 
   &:hover {
-    background: ${({ active }) =>
-      active ? theme.colors.primary : theme.colors.hover};
+    background: ${({ isActive }) =>
+      isActive ? theme.palette.primary : theme.palette.secondary};
   }
 `
 
@@ -50,18 +50,18 @@ export default function Navbar() {
     <Nav>
       <NavbarHeader to={routesConfig.home}>The Cat Lover</NavbarHeader>
       <LinksWrapper>
-        <StyledLink to={routesConfig.home} active={location.pathname === '/'}>
+        <StyledLink to={routesConfig.home} isActive={location.pathname === '/'}>
           Home
         </StyledLink>
         <StyledLink
           to={routesConfig.breeds}
-          active={location.pathname.startsWith('/breeds')}
+          isActive={location.pathname.startsWith('/breeds')}
         >
           Breeds
         </StyledLink>
         <StyledLink
           to={routesConfig.favourites}
-          active={location.pathname === '/favourites'}
+          isActive={location.pathname === '/favourites'}
         >
           Favourites
         </StyledLink>

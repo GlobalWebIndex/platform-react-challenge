@@ -4,6 +4,7 @@ import { Route, Routes, useLocation } from 'react-router-dom'
 import MainLayout from './components/layouts/MainLayout'
 import { routesConfig } from './constants'
 import Modal from './components/common/Modal'
+import Loader from './components/common/Loader'
 
 const Home = lazy(() => import('./components/pages/Home'))
 const CatDetails = lazy(() => import('./components/pages/CatDetails'))
@@ -24,7 +25,7 @@ export default function App() {
             path={routesConfig.home}
             index
             element={
-              <Suspense fallback={<div>Loading...</div>}>
+              <Suspense fallback={<Loader size="lg" />}>
                 <Home />
               </Suspense>
             }
@@ -32,7 +33,7 @@ export default function App() {
           <Route
             path={routesConfig.catDetails}
             element={
-              <Suspense fallback={<div>Loading...</div>}>
+              <Suspense fallback={<Loader size="lg" />}>
                 <CatDetails />
               </Suspense>
             }
@@ -40,7 +41,7 @@ export default function App() {
           <Route
             path={routesConfig.breedDetails}
             element={
-              <Suspense fallback={<div>Loading...</div>}>
+              <Suspense fallback={<Loader size="lg" />}>
                 <BreedDetails />
               </Suspense>
             }
@@ -48,7 +49,7 @@ export default function App() {
           <Route
             path={routesConfig.breeds}
             element={
-              <Suspense fallback={<div>Loading...</div>}>
+              <Suspense fallback={<Loader size="lg" />}>
                 <Breeds />
               </Suspense>
             }
@@ -62,7 +63,7 @@ export default function App() {
             path={routesConfig.catDetails}
             element={
               <Modal>
-                <Suspense fallback={<div>Loading...</div>}>
+                <Suspense fallback={<Loader size="lg" />}>
                   <CatDetails />
                 </Suspense>
               </Modal>
@@ -72,7 +73,7 @@ export default function App() {
             path={routesConfig.breedDetails}
             element={
               <Modal>
-                <Suspense fallback={<div>Loading...</div>}>
+                <Suspense fallback={<Loader size="lg" />}>
                   <BreedDetails />
                 </Suspense>
               </Modal>

@@ -5,13 +5,19 @@ import useCatImages from '../../hooks/useCatImages'
 import CatImage from '../CatImage'
 import CustomButton from '../common/CustomButton'
 import GridContainer from '../common/GridContainer'
+import Loader from '../common/Loader'
 
 const Home: FC = () => {
   const location = useLocation()
   const { catImages, isLoading, error, loadMore } = useCatImages()
 
+  const buttonContent = isLoading ? <Loader size="sm" /> : 'Load more'
+
+  const hasError = Boolean(error)
+
   return (
     <>
+      {catImages.length === 0 && isLoading && <Loader size="lg" />}
       {catImages.length > 0 && (
         <>
           <GridContainer>
@@ -25,15 +31,12 @@ const Home: FC = () => {
               </Link>
             ))}
           </GridContainer>
-          <CustomButton
-            text="Load more"
-            onClick={loadMore}
-            disabled={isLoading}
-          />
+          <CustomButton onClick={loadMore} disabled={isLoading || hasError}>
+            {buttonContent}
+          </CustomButton>
         </>
       )}
-      {isLoading && <p>Loading...</p>}
-      {error && <p>{error}</p>}
+      {hasError && <p>{error}</p>}
     </>
   )
 }

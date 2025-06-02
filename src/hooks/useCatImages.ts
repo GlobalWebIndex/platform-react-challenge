@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+
+import type { TCatImages } from '../@types'
 import { getDataApi } from '../api'
 import {
   catsToFetchLimit,
@@ -6,12 +8,11 @@ import {
   abortErrorName,
   errorMessages,
 } from '../constants'
-import type { TCatImages } from '../@types'
 
 const useCatImages = () => {
   const [page, setPage] = useState(1)
   const [catImages, setCatImages] = useState<TCatImages>([])
-  const [isLoading, setIsLoading] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
   const loadMore = () => setPage((prev) => prev + 1)

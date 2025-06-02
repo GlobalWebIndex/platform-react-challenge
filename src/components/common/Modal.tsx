@@ -9,7 +9,7 @@ const ModalOverlay = styled.div`
   left: 0px;
   right: 0px;
   bottom: 0px;
-  background: ${theme.colors.overlay};
+  background: ${theme.palette.overlay};
   display: flex;
   align-items: center;
   justify-content: center;
@@ -17,7 +17,7 @@ const ModalOverlay = styled.div`
 
 const ModalContent = styled.div`
   position: relative;
-  background: ${theme.colors.background};
+  background: ${theme.palette.background};
   padding: ${theme.spacing(3)};
   border-radius: 8px;
   max-height: 80vh;
@@ -31,12 +31,12 @@ const CloseButton = styled.button`
   position: absolute;
   top: 8px;
   right: 8px;
-  background: ${theme.colors.primary};
+  background: ${theme.palette.primary};
   border: none;
   padding: ${theme.spacing(1, 1.5)};
   border-radius: 16px;
   cursor: pointer;
-  color: ${theme.colors.text.light};
+  color: ${theme.palette.text.light};
 
   &:hover {
     opacity: 0.8;

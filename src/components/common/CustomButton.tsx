@@ -1,19 +1,20 @@
-import { FC } from 'react'
+import { FC, ReactNode } from 'react'
 import styled from '@emotion/styled'
 
 import { theme } from '../../theme'
 
 const Button = styled.button`
-  background: ${theme.colors.primary};
+  background: ${theme.palette.primary};
   border: none;
-  color: ${theme.colors.background};
-  padding: ${theme.spacing(2)};
+  color: ${theme.palette.background};
+  padding: ${theme.spacing(1)};
   margin: ${theme.spacing(2, 0, 0, 0)};
   border-radius: 8px;
   cursor: pointer;
   font-size: 16px;
   text-decoration: none;
   width: 220px;
+  height: 50px;
 
   &:hover {
     opacity: 0.8;
@@ -28,19 +29,19 @@ const Button = styled.button`
 `
 
 type TCustomButtonProps = {
-  text: string
+  children: ReactNode
   onClick: () => void
   disabled?: boolean
 }
 
 const CustomButton: FC<TCustomButtonProps> = ({
-  text,
+  children,
   onClick,
   disabled = false,
 }) => {
   return (
     <Button onClick={onClick} disabled={disabled}>
-      {text}
+      {children}
     </Button>
   )
 }
