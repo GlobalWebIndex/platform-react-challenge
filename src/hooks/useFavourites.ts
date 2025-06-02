@@ -8,7 +8,7 @@ const useFavourites = (catId?: TCatId) => {
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
-  const fetchFavourites = (id?: TCatId): (() => void) => {
+  const fetchFavourites = (catId?: TCatId): (() => void) => {
     const abortController = new AbortController()
     setIsLoading(true)
     setError(null)
@@ -16,7 +16,7 @@ const useFavourites = (catId?: TCatId) => {
     const apiParams = [
       `${endpoints.Favourites}`,
       abortController.signal,
-      id && { image_id: id },
+      catId && { image_id: catId },
     ] as [string, AbortSignal, Record<string, string> | undefined]
 
     getDataApi<TFavourites>(...apiParams)

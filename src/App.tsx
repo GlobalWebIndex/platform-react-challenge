@@ -10,6 +10,7 @@ const Home = lazy(() => import('./components/pages/Home'))
 const CatDetails = lazy(() => import('./components/pages/CatDetails'))
 const BreedDetails = lazy(() => import('./components/pages/BreedDetails'))
 const Breeds = lazy(() => import('./components/pages/Breeds'))
+const Favourites = lazy(() => import('./components/pages/Favourites'))
 
 export default function App() {
   const location = useLocation()
@@ -51,6 +52,14 @@ export default function App() {
             element={
               <Suspense fallback={<Loader size="lg" />}>
                 <Breeds />
+              </Suspense>
+            }
+          />
+          <Route
+            path={routesConfig.favourites}
+            element={
+              <Suspense fallback={<Loader size="lg" />}>
+                <Favourites />
               </Suspense>
             }
           />
