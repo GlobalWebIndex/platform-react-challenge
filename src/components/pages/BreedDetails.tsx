@@ -5,6 +5,7 @@ import { TBreedId } from '../../@types'
 import useBreed from '../../hooks/useBreed'
 import GridContainer from '../common/GridContainer'
 import Loader from '../common/Loader'
+import ErrorMessage from '../common/ErrorMessage'
 import CatImage from '../CatImage'
 
 const BreedDetails: FC = () => {
@@ -18,7 +19,7 @@ const BreedDetails: FC = () => {
   return (
     <div>
       {isLoading && <Loader size="lg" />}
-      {error && <p>{error}</p>}
+      {error && <ErrorMessage text={error} />}
       <h2>{breedImages[0]?.breeds[0].name || ''}</h2>
       <GridContainer>
         {breedImages.map((catImg) => (

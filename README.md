@@ -1,54 +1,113 @@
-# React + TypeScript + Vite
+# Cat Lover App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern React + TypeScript application for browsing cat images and breeds and favouriting cats, powered by [The Cat API](https://thecatapi.com/). Built with [Vite](https://vitejs.dev/) for fast development and [Emotion](https://emotion.sh/docs/introduction) for styling.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Browse random cat images
+- Modal View for each cat image
+- Explore cat breeds
+- Add or remove images from your favourites
+- Responsive, clean UI with modal navigation
+- Type-safe codebase with TypeScript
+- Unit tests with [Vitest](https://vitest.dev/) and [Testing Library](https://testing-library.com/)
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Prerequisites
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+- [Node.js](https://nodejs.org/) (v18+ recommended)
+- [npm](https://www.npmjs.com/) or [yarn](https://yarnpkg.com/)
+
+### Installation
+
+1. **Clone the repository:**
+
+   ```sh
+   git clone https://github.com/nikosmouratidis/cat-lover-app.git
+   cd cat-lover-app
+   ```
+
+2. **Install dependencies:**
+
+   ```sh
+   npm install
+   # or
+   yarn install
+   ```
+
+3. **Set up environment variables:**
+
+   Create a `.env` file in the root directory and add your Cat API key:
+
+   ```
+   VITE_API_KEY='your-cat-api-key'
+   ```
+
+   > You can get a free API key from [The Cat API](https://thecatapi.com/).
+
+   For the scope of this interview and only .env file with an API key already exists.
+
+### Running the App
+
+Start the development server:
+
+```sh
+npm run dev
+# or
+yarn dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open [http://localhost:5173](http://localhost:5173) in your browser.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Building for Production
 
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
+```sh
+npm run build
+# or
+yarn build
 ```
+
+### Preview Production Build
+
+```sh
+npm run preview
+# or
+yarn preview
+```
+
+### Running Tests
+
+```sh
+npm test
+# or
+yarn test
+```
+
+## Project Structure
+
+```
+src/
+  components/      # React components (pages, common, layouts)
+  hooks/           # Custom React hooks for data fetching and state
+  api/             # API utilities for The Cat API
+  constants/       # App-wide constants and config
+  theme/           # Theme and styling helpers
+  utils/           # Utility functions
+  @types/          # TypeScript type definitions
+  __tests__/       # Unit tests
+public/            # Static assets
+```
+
+## Linting & Formatting
+
+- Lint code: `npm run lint`
+- Format code: `npm run format`
+
+## License
+
+MIT
+
+---
+
+Made with ❤️ for cat lovers!

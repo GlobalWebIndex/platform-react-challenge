@@ -7,6 +7,7 @@ import useCatImage from '../../hooks/useCatImage'
 import useFavourites from '../../hooks/useFavourites'
 import CustomButton from '../common/CustomButton'
 import Loader from '../common/Loader'
+import ErrorMessage from '../common/ErrorMessage'
 import CatImage from '../CatImage'
 import CatBreeds from '../CatBreeds'
 import { addFavouriteApi, deleteFavouriteApi } from '../../api'
@@ -83,7 +84,7 @@ const CatDetails = () => {
   return (
     <>
       {isLoading && <Loader size="lg" />}
-      {error && <p>{error}</p>}
+      {error && <ErrorMessage text={error} />}
       {catImage && (
         <CatDetailsWrapper>
           <CatImage imgSrc={catImage.url} catId={catImage.id} />
@@ -94,6 +95,7 @@ const CatDetails = () => {
                 handleUpdateFavourite()
               }}
               disabled={isButtonDisabled}
+              dataTestId="update-favourite-button"
             >
               {buttonContent}
             </CustomButton>

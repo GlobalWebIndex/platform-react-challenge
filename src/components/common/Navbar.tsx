@@ -5,6 +5,7 @@ import { theme } from '../../theme'
 import { routesConfig } from '../../constants'
 import { createShouldForwardProp } from '../../utils/emotionUtils'
 
+// filter out the `isActive` prop from being forwarded to the DOM element
 const shouldForwardProp = createShouldForwardProp(['isActive'])
 
 const Nav = styled.nav`

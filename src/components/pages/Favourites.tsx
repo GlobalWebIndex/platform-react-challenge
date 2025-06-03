@@ -6,6 +6,7 @@ import useFavourites from '../../hooks/useFavourites'
 import Loader from '../common/Loader'
 import GridContainer from '../common/GridContainer'
 import CatImage from '../CatImage'
+import ErrorMessage from '../common/ErrorMessage'
 
 const Header = styled.h3`
   width: 100%;
@@ -19,7 +20,7 @@ const Favourites: FC = () => {
     <>
       <Header>Favourites Page</Header>
       {isLoading && <Loader size="lg" />}
-      {error && <div>{error}</div>}
+      {error && <ErrorMessage text={error} />}
       {favourites.length === 0 && !isLoading && (
         <div data-testid="no-favourites">You have no favourite cats...</div>
       )}

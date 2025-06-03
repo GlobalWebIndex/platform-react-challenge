@@ -5,6 +5,7 @@ import styled from '@emotion/styled'
 import useBreeds from '../../hooks/useBreeds'
 import GridContainer from '../common/GridContainer'
 import Loader from '../common/Loader'
+import ErrorMessage from '../common/ErrorMessage'
 import BreedCard from '../BreedCard'
 
 const Header = styled.h3`
@@ -19,7 +20,7 @@ const Breeds: FC = () => {
     <>
       <Header>Breeds Page</Header>
       {isLoading && <Loader size="lg" />}
-      {error && <p>{error}</p>}
+      {error && <ErrorMessage text={error} />}
       <GridContainer>
         {breeds.length > 0 &&
           breeds.map((breed) => (

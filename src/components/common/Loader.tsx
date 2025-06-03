@@ -61,7 +61,12 @@ const Loader: FC<TLoaderProps> = ({ size = 'sm' }) => {
 
   return (
     <SpinnerContainer>
-      <Spinner height={height} width={width} borderWidth={borderWidth} />
+      <Spinner
+        height={height}
+        width={width}
+        borderWidth={borderWidth}
+        data-testid="spinner"
+      />
     </SpinnerContainer>
   )
 }

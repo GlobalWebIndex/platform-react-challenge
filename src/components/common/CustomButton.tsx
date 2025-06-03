@@ -32,15 +32,17 @@ type TCustomButtonProps = {
   children: ReactNode
   onClick: () => void
   disabled?: boolean
+  dataTestId?: string
 }
 
 const CustomButton: FC<TCustomButtonProps> = ({
   children,
   onClick,
   disabled = false,
+  dataTestId = 'custom-button',
 }) => {
   return (
-    <Button onClick={onClick} disabled={disabled}>
+    <Button onClick={onClick} disabled={disabled} data-testid={dataTestId}>
       {children}
     </Button>
   )

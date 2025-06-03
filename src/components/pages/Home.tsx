@@ -2,10 +2,11 @@ import { FC } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 
 import useCatImages from '../../hooks/useCatImages'
-import CatImage from '../CatImage'
 import CustomButton from '../common/CustomButton'
 import GridContainer from '../common/GridContainer'
 import Loader from '../common/Loader'
+import ErrorMessage from '../common/ErrorMessage'
+import CatImage from '../CatImage'
 
 const Home: FC = () => {
   const location = useLocation()
@@ -31,12 +32,16 @@ const Home: FC = () => {
               </Link>
             ))}
           </GridContainer>
-          <CustomButton onClick={loadMore} disabled={isLoading || hasError}>
+          <CustomButton
+            onClick={loadMore}
+            disabled={isLoading || hasError}
+            dataTestId="load-more-button"
+          >
             {buttonContent}
           </CustomButton>
         </>
       )}
-      {hasError && <p>{error}</p>}
+      {hasError && <ErrorMessage text={error as string} />}
     </>
   )
 }
