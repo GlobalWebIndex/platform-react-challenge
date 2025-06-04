@@ -1,0 +1,41 @@
+{
+  "name": "platform-react-challenge",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "react-router build",
+    "check-updates": "npx npm-check-updates",
+    "clear": "npx rimraf ./build",
+    "dev": "react-router dev",
+    "reset": "npm run clear && npx rimraf ./node_modules ./package-lock.json ./yarn.lock ./pnpm-lock.yaml",
+    "start": "react-router-serve ./build/server/index.js",
+    "typecheck": "react-router typegen && tsc"
+  },
+  "dependencies": {
+    "@heroicons/react": "^2.2.0",
+    "@react-router/node": "^7.6.1",
+    "@react-router/serve": "^7.6.1",
+    "@tailwindcss/vite": "^4.1.8",
+    "@tanstack/react-query": "^5.79.0",
+    "@tanstack/react-query-devtools": "^5.79.0",
+    "isbot": "^5.1.28",
+    "modern-normalize": "^3.0.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router": "^7.6.1",
+    "react-toastify": "^11.0.5",
+    "tailwindcss": "^4.1.8"
+  },
+  "devDependencies": {
+    "@react-router/dev": "^7.6.1",
+    "@types/node": "^22",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.5",
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vite-tsconfig-paths": "^5.1.4"
+  }
+}

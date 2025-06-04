@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+body {
+  word-break: break-word;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
