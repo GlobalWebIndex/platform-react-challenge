@@ -8,18 +8,20 @@ interface AspectRatioImageProps {
     width?: CatImage["width"];
     height?: CatImage["height"];
   };
+  loading?: "lazy" | "eager";
   alt?: string;
 }
 
 export const AspectRatioImage = ({
   ratio,
   image,
+  loading = "lazy",
   alt,
 }: AspectRatioImageProps) => (
   <img
     src={image.url}
     alt={alt ?? ""}
-    loading="lazy"
+    loading={loading}
     width={image.width}
     height={image.height}
     className={`w-full h-auto object-cover aspect-${ratio}`}
