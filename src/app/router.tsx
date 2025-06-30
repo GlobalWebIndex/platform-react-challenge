@@ -2,8 +2,6 @@ import { createBrowserRouter } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
 
 import HomeRoute from './routes/home';
-import ImageModalRoute from './routes/image-modal';
-import BreedModalRoute from './routes/breed-modal';
 import NotFoundRoute from './routes/not-found';
 import {
   default as AppRoot,
@@ -25,7 +23,7 @@ export const AppRouter = () => {
         },
         {
           path: 'images/:imageId',
-          element: <ImageModalRoute />,
+          element: <HomeRoute />,
         },
         {
           path: 'breeds',
@@ -33,7 +31,7 @@ export const AppRouter = () => {
         },
         {
           path: 'breeds/:breedId',
-          element: <BreedModalRoute />,
+          element: <BreedsRoute />,
         },
         {
           path: 'favorites',
