@@ -21,8 +21,13 @@ export const ImageModal = ({
   onToggleFavorite,
 }: ImageModalProps) => {
   const copyLink = async () => {
-    await navigator.clipboard.writeText(window.location.href);
-    alert('Link copied to clipboard!');
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      alert('Link copied to clipboard!');
+    } catch (err) {
+      console.error('Failed to copy link to clipboard:', err);
+      alert('Failed to copy link. Your browser may not support this feature.');
+    }
   };
 
   if (!image) return null;
