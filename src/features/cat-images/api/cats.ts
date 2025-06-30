@@ -7,7 +7,9 @@ export const getRandomCats = async (
   limit = 10,
   pageParam = 0,
 ): Promise<CatImage[]> => {
-  return apiFetch(`images/search?page=${pageParam}&limit=${limit}`);
+  return apiFetch(
+    `images/search?page=${pageParam}&limit=${limit}&mime_types=jpg`,
+  );
 };
 
 export const useRandomCats = (limit = 10) => {

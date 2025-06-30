@@ -34,7 +34,7 @@ export const ImageModal = ({
           <Image
             src={image.url}
             alt={`Detailed view of cat ${image.id}`}
-            className="w-full max-h-[50vh] object-contain"
+            className="w-full h-80"
           />
         </div>
 

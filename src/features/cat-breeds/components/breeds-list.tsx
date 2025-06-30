@@ -11,6 +11,7 @@ export const BreedsList = ({ breeds, onBreedClick }: BreedsListProps) => {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
       {breeds.map((breed) => (
         <Card
+          data-testid="breed-card"
           key={breed.id}
           className="cursor-pointer hover:bg-gray-50 transition-colors"
           onClick={() => onBreedClick(String(breed.id))}

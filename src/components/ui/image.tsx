@@ -22,7 +22,8 @@ export const Image = ({
     <img
       src={src}
       alt={alt}
-      className={`object-cover ${className}`}
+      role="img"
+      className={`w-full h-48 object-cover rounded-md shadow ${className}`}
       width={width}
       height={height}
       loading="lazy"

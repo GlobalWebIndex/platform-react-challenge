@@ -32,6 +32,7 @@ export const Button = ({
 }: ButtonProps) => {
   return (
     <button
+      role="button"
       className={`px-4 py-2 rounded-md font-medium transition-colors ${variantClasses[variant]} ${className}`}
       disabled={disabled}
       {...props}
@@ -42,6 +43,7 @@ export const Button = ({
           xmlns="http://www.w3.org/2000/svg"
           fill="none"
           viewBox="0 0 24 24"
+          role="status"
         >
           <circle
             className="opacity-25"

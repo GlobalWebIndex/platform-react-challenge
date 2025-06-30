@@ -19,7 +19,10 @@ export const AppProvider = ({ children }: AppProviderProps) => {
   );
 
   return (
-    <ErrorBoundary FallbackComponent={MainErrorFallback}>
+    <ErrorBoundary
+      FallbackComponent={MainErrorFallback}
+      onError={(error) => console.error('Error boundary caught:', error)}
+    >
       <QueryClientProvider client={queryClient}>
         {import.meta.env.DEV && <ReactQueryDevtools />}
         {children}
