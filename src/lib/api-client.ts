@@ -1,5 +1,4 @@
-const API_URL = import.meta.env.VITE_API_URL || 'https://api.thecatapi.com/v1';
-const API_KEY = import.meta.env.VITE_API_KEY || '';
+import { API_KEY, API_URL } from '../config/config';
 
 async function apiFetch(path: string, options: RequestInit = {}) {
   const url = `${API_URL}/${path}`;
@@ -11,12 +10,16 @@ async function apiFetch(path: string, options: RequestInit = {}) {
       'Content-Type': 'application/json',
       ...(options.headers || {}),
     },
-    credentials: 'include',
+    credentials: 'omit',
   });
 
   if (!res.ok) {
-    const error = await res.json().catch(() => ({}));
-    throw new Error(error.message || res.statusText);
+    const error = await res.json().catch(() => ({
+      message: `HTTP error! status: ${res.status}`,
+    }));
+    throw new Error(
+      error.message || `Request failed with status ${res.status}`,
+    );
   }
 
   return res.json();
