@@ -1,21 +1,78 @@
-# GlobalWebIndex Engineering Challenge
+# 🐱 Cat Gallery App
 
-## Exercise: CatLover
+A responsive and interactive React app for cat lovers, built for a take-home assignment. It integrates with [TheCatAPI](https://thecatapi.com/) to display random cat images, breed information, and manage favorite cats using the official API endpoints.
 
-Create a React application for cat lovers which is going to build upon thecatapi.com and will have 3 views.
-The **first** view displays a list of 10 random cat images and a button to load more. Clicking on any of those images opens a modal view with the image and the information about the cat’s breed if available. This would be a link to the second view below - the breed detail. The modal should also contain a form to mark the image as your favourite (a part of the third view as well). Make sure you can copy-paste the URL of the modal and send it to your friends - they should see the same image as you can see.
+---
 
-The **second** view displays a list of cat breeds. Each breed opens a modal again with a list of cat images of that breed. Each of those images must be a link to the image detail from the previous point.
+## 🚀 Features
 
-The **third** view allows you do the following things:
+- 🖼️ View a gallery of 10 random cat images with the ability to "Load More"
+- 📌 Click on any image to open a **modal** with detailed info about the image and its breed
+- 💾 Mark/unmark an image as **favorite**, using the Cat API’s `/favourites` endpoint
+- 🧬 View a list of all **cat breeds** with detail modals and associated breed images
+- ❤️ Dedicated **Favorites** page to see, manage, and remove your liked images
+- 🔗 Modal URLs are **shareable** – you can copy/paste links directly to friends
 
-- Display your favourite cats
-- Remove an image from your favourites (use any UX option you like)
+---
 
-You can find the API documentation here: https://developers.thecatapi.com/
-We give you a lot of freedom in technologies and ways of doing things. We only insist on you using React.js. Get creative as much as you want, we WILL appreciate it. You will not be evaluated based on how well you follow these instructions, but based on how sensible your solution will be. In case you are not able to implement something you would normally implement for time reasons, make it clear with a comment.
+## 🧱 Tech Stack
 
-## Submission
+| Tech                                                                                                 | Why it's used                              |
+| ---------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| [Vite](https://vitejs.dev/)                                                                          | Fast local development                     |
+| [React](https://reactjs.org/)                                                                        | Component-based UI                         |
+| [TypeScript](https://www.typescriptlang.org/)                                                        | Type safety                                |
+| [React Router](https://reactrouter.com/)                                                             | Declarative routing and modals via routes  |
+| [TanStack Query v5](https://tanstack.com/query/latest)                                               | Data fetching, caching, infinite scrolling |
+| [Tailwind CSS v4](https://tailwindcss.com/)                                                          | Utility-first styling                      |
+| [Vitest](https://vitest.dev/) + [RTL](https://testing-library.com/docs/react-testing-library/intro/) | Unit/integration testing                   |
 
-Once you have built your app, share your code in the mean suits you best
-Good luck, potential colleague!
+---
+
+## 🧪 Testing
+
+Tests are written with Vitest and React Testing Library
+
+```bash
+npm run test
+```
+
+## 🔧 Setup Instructions
+
+### Install dependencies
+
+```bash
+npm install
+```
+
+### Run locally
+
+```bash
+npm run dev
+```
+
+### Run tests
+
+```bash
+npm run test
+```
+
+### API Integration Notes
+
+#### ⚠️ **API Key Handling Warning**
+
+This application currently stores the API key in the frontend (via `.env` file), which is **not secure** for production applications. Client-side API keys can be easily extracted from browser code.
+
+## 🧠 Design Decisions
+
+- No global state manager (Zustand/Recoil/etc.) — all state is local or in React Query cache
+
+- React Query is used to abstract fetch logic, handle infinite scroll, and cache favorites
+
+- No UI framework (MUI, Radix) — minimal custom components were used to keep things lean and accessible
+
+- Testing during development, not after, to ensure better component isolation and confidence
+
+```
+
+```
