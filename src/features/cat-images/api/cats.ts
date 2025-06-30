@@ -18,7 +18,7 @@ export const useRandomCats = (limit = 10) => {
     queryFn: ({ pageParam }) => getRandomCats(limit, pageParam),
     initialPageParam: 0,
     getNextPageParam: (lastPage, allPages) => {
-      return lastPage.length === limit ? allPages.length + 1 : undefined;
+      return lastPage.length === limit ? allPages.length : undefined;
     },
   });
 };
