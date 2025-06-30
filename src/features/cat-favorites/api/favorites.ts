@@ -13,7 +13,7 @@ export const addFavorite = async (imageId: string): Promise<Favorite> => {
   });
 };
 
-export const deleteFavorite = async (favoriteId: number): Promise<void> => {
+export const deleteFavorite = async (favoriteId: string): Promise<void> => {
   return apiFetch(`favourites/${favoriteId}`, {
     method: 'DELETE',
   });
