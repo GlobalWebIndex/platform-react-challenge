@@ -1,0 +1,12 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" },
+    { "path": "./tsconfig.cypress.json" }
+  ],
+  "compilerOptions": {
+    "composite": true,
+    "types": ["vitest", "@testing-library/jest-dom", "cypress"]
+  }
+}
