@@ -1,21 +1,62 @@
-# GlobalWebIndex Engineering Challenge
+# 🐱 Catlover's App
 
-## Exercise: CatLover
+Welcome to **Catlover's App** – a simple and adorable platform made for cat enthusiasts!
 
-Create a React application for cat lovers which is going to build upon thecatapi.com and will have 3 views.
-The **first** view displays a list of 10 random cat images and a button to load more. Clicking on any of those images opens a modal view with the image and the information about the cat’s breed if available. This would be a link to the second view below - the breed detail. The modal should also contain a form to mark the image as your favourite (a part of the third view as well). Make sure you can copy-paste the URL of the modal and send it to your friends - they should see the same image as you can see.
+This app allows you to:
 
-The **second** view displays a list of cat breeds. Each breed opens a modal again with a list of cat images of that breed. Each of those images must be a link to the image detail from the previous point.
+- 🖼 View **random cat images**
+- 🧬 Select a cat to see detailed **breed information**
+- 📚 Explore a list of **all available breeds** with images related to each
+- ❤️ Save your favourite cats to a **favourites view**
 
-The **third** view allows you do the following things:
+---
 
-- Display your favourite cats
-- Remove an image from your favourites (use any UX option you like)
+## 🚀 Tech Stack
 
-You can find the API documentation here: https://developers.thecatapi.com/
-We give you a lot of freedom in technologies and ways of doing things. We only insist on you using React.js. Get creative as much as you want, we WILL appreciate it. You will not be evaluated based on how well you follow these instructions, but based on how sensible your solution will be. In case you are not able to implement something you would normally implement for time reasons, make it clear with a comment.
+Built with the following technologies:
 
-## Submission
+- ⚛️ **React** (using Create React App)
+- 🟦 **TypeScript**
+- 🧠 **Redux** for state management
+- 🎨 **Tailwind CSS** for UI styling
 
-Once you have built your app, share your code in the mean suits you best
-Good luck, potential colleague!
+---
+
+## 🛠 Getting Started
+
+### Steps for running the app in development mode
+
+```bash
+1. Clone the project
+
+git clone https://github.com/melnikolaidis86/catlover.git
+cd catlovers-app
+
+2. Install dependencies
+
+# In root folder
+npm install
+
+# Then in server folder
+cd server
+npm install
+
+3. Copy env files
+
+# In root folder
+cp .env.example .env
+
+# Then in server folder
+cd server
+cp .env.example .env
+
+4.  You can get a free API key from:
+
+#👉 https://developers.thecatapi.com/
+
+5. Run the in development mode
+
+# In root folder
+npm run dev
+
+
