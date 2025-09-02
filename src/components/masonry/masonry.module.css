@@ -1,0 +1,40 @@
+.masonry {
+  --border-radius: 4px;
+
+  padding: 8px;
+  width: 100%;
+  max-width: 960px;
+  margin: auto 0;
+  box-sizing: border-box;
+}
+
+.container {
+  min-height: 100vh;
+  width: 100%;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--border-radius);
+  justify-content: center;
+  align-items: center;
+  transition: transform 100ms ease-in-out;
+  width: 100%;
+  min-height: 100px;
+
+  &:hover {
+    position: relative;
+    transform: scale(1.03);
+    z-index: 1000;
+    outline: solid 1px var(--gray-9);
+  }
+}
+
+.image {
+  width: 100%;
+  display: block;
+  border-radius: var(--border-radius);
+  display: block;
+  height: auto;
+}
