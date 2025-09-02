@@ -1,0 +1,41 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  border-bottom: 1px solid #e5c6c6;
+  background: #fff;
+  margin-bottom: 24px;
+  background-color: var(--accent-10);
+}
+
+.logo {
+  height: 40px;
+  width: 40px;
+  display: inline-flex;
+  margin-right: 16px;
+}
+
+.title {
+  margin-right: 32px;
+  font-size: var(--font-size-7);
+
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+.homeItem {
+  text-decoration: none;
+  color: var(--gray-3);
+  margin-right: auto;
+}
+
+.navItem {
+  text-decoration: none;
+  color: var(--gray-3);
+  &:hover {
+    color: var(--gray-1);
+    text-decoration: underline;
+  }
+}
