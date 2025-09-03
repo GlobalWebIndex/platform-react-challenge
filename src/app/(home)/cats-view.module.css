@@ -1,0 +1,10 @@
+.stickyArea {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    z-index: 1000;
+    padding: var(--space-5);
+    background: var(--white-a11);
+    border-radius: var(--radius-2);
+    margin: var(--space-2);
+}

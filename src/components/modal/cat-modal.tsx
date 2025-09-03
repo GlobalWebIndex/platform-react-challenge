@@ -11,27 +11,27 @@ import {
   Text,
   Tooltip,
 } from "@radix-ui/themes";
-import { ReactNode, useMemo } from "react";
+import { useMemo } from "react";
 import { HeartIcon, HeartFilledIcon } from "@radix-ui/react-icons";
-
+import styles from "./cat-modal.module.css"
 export const CatModal = ({
-  children,
   cat,
+  open,
+  onOpenChange,
 }: {
   cat: Cat;
-  children: ReactNode;
+  open: boolean;
+  onOpenChange?: (open: boolean) => void;
 }) => {
   return (
-    <Dialog.Root>
-      <Dialog.Trigger>{children}</Dialog.Trigger>
-
+    <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Content maxWidth="500px" aria-describedby={undefined}>
         <Flex gap="3">
           <Box>
             <Avatar radius="medium" size="9" src={cat.src} fallback="🐈" />
           </Box>
           <Box>
-            <Dialog.Title>{"Cat Id" + cat.id}</Dialog.Title>
+            <Dialog.Title>{"Cat Id " + cat.id}</Dialog.Title>
             {cat.isFavorite ? (
               <Button color="tomato" variant="soft">
                 <HeartIcon />
@@ -83,7 +83,7 @@ const BreedInfo = ({ breed }: { breed: Breed }) => {
         </Tooltip>
       </Text>
       <Text as="p">{breed.description}</Text>
-      <Grid columns="2" align="center" gap="3">
+      <Grid columns="2" align="center" gap="3" p="3" radius="2" className={styles.metrics}>
         {Object.entries(breed.metrics).map(([name, value]) => {
           return (
             <>
@@ -95,12 +95,12 @@ const BreedInfo = ({ breed }: { breed: Breed }) => {
       </Grid>
       <Flex gap="4">
         {breed.links.wikipedia && (
-          <a href={breed.links.wikipedia} target="_blank" rel="noopener">
+          <a className={styles.link} href={breed.links.wikipedia} target="_blank" rel="noopener">
             Wikipedia →
           </a>
         )}
         {breed.links.vetstreet && (
-          <a href={breed.links.vetstreet} target="_blank" rel="noopener">
+          <a className={styles.link} href={breed.links.vetstreet} target="_blank" rel="noopener">
             Vetstreet →
           </a>
         )}

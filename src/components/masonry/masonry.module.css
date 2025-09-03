@@ -14,6 +14,29 @@
 }
 
 .card {
+  /* reset button styles */
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: auto;
+  overflow: visible;
+
+  background: transparent;
+
+  /* inherit font & color from ancestor */
+  color: inherit;
+  font: inherit;
+
+  /* Normalize `line-height`. Cannot be changed from `normal` in Firefox 4+. */
+  line-height: normal;
+
+  /* Corrects font smoothing for webkit */
+  -webkit-font-smoothing: inherit;
+  -moz-osx-font-smoothing: inherit;
+
+  /* Corrects inability to style clickable `input` types in iOS */
+  -webkit-appearance: none;
+
   display: flex;
   flex-direction: column;
   border-radius: var(--border-radius);
@@ -22,7 +45,6 @@
   transition: transform 100ms ease-in-out;
   width: 100%;
   min-height: 100px;
-
   &:hover {
     position: relative;
     transform: scale(1.03);

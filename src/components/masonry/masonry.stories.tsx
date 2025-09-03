@@ -2,83 +2,135 @@ import { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Masonry } from "./masonry";
 
 const randomCats = [
-  
     {
-      id: "ra",
-      src: "https://cdn2.thecatapi.com/images/ra.jpg",
-      width: 640,
-      height: 479,
+        "id": "752",
+        "src": "https://cdn2.thecatapi.com/images/752.jpg",
+        "alt": "Cat",
+        "width": 500,
+        "height": 333,
+        "breeds": []
     },
     {
-      id: "7hv",
-      src: "https://cdn2.thecatapi.com/images/7hv.jpg",
-      width: 500,
-      height: 331,
+        "id": "cge",
+        "src": "https://cdn2.thecatapi.com/images/cge.jpg",
+        "alt": "Cat",
+        "width": 400,
+        "height": 288,
+        "breeds": []
     },
     {
-      id: "8st",
-      src: "https://cdn2.thecatapi.com/images/8st.gif",
-      width: 500,
-      height: 281,
+        "id": "d38",
+        "src": "https://cdn2.thecatapi.com/images/d38.jpg",
+        "alt": "Cat",
+        "width": 3264,
+        "height": 1840,
+        "breeds": []
     },
     {
-      id: "a5p",
-      src: "https://cdn2.thecatapi.com/images/a5p.jpg",
-      width: 433,
-      height: 650,
+        "id": "eck",
+        "src": "https://cdn2.thecatapi.com/images/eck.jpg",
+        "alt": "Cat",
+        "width": 400,
+        "height": 266,
+        "breeds": []
     },
     {
-      id: "amj",
-      src: "https://cdn2.thecatapi.com/images/amj.jpg",
-      width: 1024,
-      height: 683,
+        "id": "MuEGe1-Sz",
+        "src": "https://cdn2.thecatapi.com/images/MuEGe1-Sz.jpg",
+        "alt": "Cat",
+        "width": 3000,
+        "height": 2002,
+        "breeds": [
+            {
+                "id": "asho",
+                "name": "American Shorthair",
+                "description": "The American Shorthair is known for its longevity, robust health, good looks, sweet personality, and amiability with children, dogs, and other pets.",
+                "country": {
+                    "name": "United States",
+                    "code": "US"
+                },
+                "metrics": {
+                    "energy": 3,
+                    "adaptability": 5,
+                    "childFriendly": 4,
+                    "dogFriendly": 5
+                },
+                "links": {
+                    "wikipedia": "https://en.wikipedia.org/wiki/American_Shorthair",
+                    "vetstreet": "http://www.vetstreet.com/cats/american-shorthair"
+                }
+            }
+        ]
     },
     {
-      id: "e03",
-      src: "https://cdn2.thecatapi.com/images/e03.jpg",
-      width: 700,
-      height: 499,
+        "id": "K3eHRIQXM",
+        "src": "https://cdn2.thecatapi.com/images/K3eHRIQXM.jpg",
+        "alt": "Cat",
+        "width": 1600,
+        "height": 1200,
+        "breeds": [
+            {
+                "id": "char",
+                "name": "Chartreux",
+                "description": "The Chartreux is generally silent but communicative. Short play sessions, mixed with naps and meals are their perfect day. Whilst appreciating any attention you give them, they are not demanding, content instead to follow you around devotedly, sleep on your bed and snuggle with you if you’re not feeling well.",
+                "country": {
+                    "name": "France",
+                    "code": "FR"
+                },
+                "metrics": {
+                    "energy": 2,
+                    "adaptability": 5,
+                    "childFriendly": 4,
+                    "dogFriendly": 5
+                },
+                "links": {
+                    "wikipedia": "https://en.wikipedia.org/wiki/Chartreux",
+                    "vetstreet": "http://www.vetstreet.com/cats/chartreux"
+                }
+            }
+        ]
     },
     {
-      id: "MTkxODQzNA",
-      src: "https://cdn2.thecatapi.com/images/MTkxODQzNA.png",
-      width: 720,
-      height: 960,
+        "id": "Rx_gYvR2e",
+        "src": "https://cdn2.thecatapi.com/images/Rx_gYvR2e.jpg",
+        "alt": "Cat",
+        "width": 970,
+        "height": 646,
+        "breeds": [
+            {
+                "id": "hima",
+                "name": "Himalayan",
+                "description": "Calm and devoted, Himalayans make excellent companions, though they prefer a quieter home. They are playful in a sedate kind of way and enjoy having an assortment of toys. The Himalayan will stretch out next to you, sleep in your bed and even sit on your lap when she is in the mood.",
+                "country": {
+                    "name": "United States",
+                    "code": "US"
+                },
+                "metrics": {
+                    "energy": 1,
+                    "adaptability": 5,
+                    "childFriendly": 2,
+                    "dogFriendly": 2
+                },
+                "links": {
+                    "wikipedia": "https://en.wikipedia.org/wiki/Himalayan_(cat)",
+                    "vetstreet": "http://www.vetstreet.com/cats/himalayan"
+                }
+            }
+        ]
     },
-    {
-      id: "MTk3NTA0OA",
-      src: "https://cdn2.thecatapi.com/images/MTk3NTA0OA.jpg",
-      width: 462,
-      height: 600,
-    },
-    {
-      id: "bYlsJYWKg",
-      src: "https://cdn2.thecatapi.com/images/bYlsJYWKg.jpg",
-      width: 1080,
-      height: 972,
-    },
-    {
-      id: "-LIBXM5Jt",
-      src: "https://cdn2.thecatapi.com/images/-LIBXM5Jt.png",
-      width: 1920,
-      height: 1080,
-    },
-  
-];
+]
+
 // More on how to set up stories at: https://storybook.js.org/docs/writing-stories#default-export
 const meta = {
   title: "Components/Masonry",
   component: Masonry,
 
   args: {
-    items: randomCats
+    items: randomCats,
   },
 } satisfies Meta<typeof Masonry>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-// More on writing stories with args: https://storybook.js.org/docs/writing-stories/args
-export const Primary: Story = {
-
-};
+export const Primary: Story = {};

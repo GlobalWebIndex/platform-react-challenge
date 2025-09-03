@@ -1,0 +1,11 @@
+.metrics {
+   background: var(--amber-3)
+}
+
+.link {
+    color: var(--amber-11);
+    &:hover {
+            color: var(--amber-8);
+
+    }
+}
