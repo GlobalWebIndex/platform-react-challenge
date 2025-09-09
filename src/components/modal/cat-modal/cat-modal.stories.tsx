@@ -1,16 +1,27 @@
 import { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { CatModal } from "./cat-modal";
-import { Button } from "../button/button";
+import { FavoritesProvider } from "@/contexts/faves-context";
 
 const meta = {
   title: "Components/CatModal",
   component: CatModal,
+   parameters: {
+    nextjs: {
+      appDirectory: true,
+    },
+  },
+decorators: [
+    (Story) => (
+      <FavoritesProvider>
+        <Story />
+      </FavoritesProvider>
+    ),
+  ],    
 } satisfies Meta<typeof CatModal>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-// More on writing stories with args: https://storybook.js.org/docs/writing-stories/args
 export const WithoutBreed: Story = {
   args: {
     cat: {
@@ -20,13 +31,14 @@ export const WithoutBreed: Story = {
       width: 3264,
       height: 1840,
       breeds: [],
-      isFavorite: true
+      isFavorite: true,
     },
-    children: <Button>Open Dialog</Button>,
+    open: true,
   },
 };
 export const WithBreed: Story = {
   args: {
+    open: true,
     cat: {
       id: "MuEGe1-Sz",
       src: "https://cdn2.thecatapi.com/images/MuEGe1-Sz.jpg",
@@ -53,10 +65,10 @@ export const WithBreed: Story = {
             wikipedia: "https://en.wikipedia.org/wiki/American_Shorthair",
             vetstreet: "http://www.vetstreet.com/cats/american-shorthair",
           },
+          refImage: "",
         },
       ],
-      isFavorite: false
+      isFavorite: false,
     },
-    children: <Button>Open Dialog</Button>,
   },
 };
