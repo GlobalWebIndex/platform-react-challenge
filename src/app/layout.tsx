@@ -4,6 +4,7 @@ import "./globals.css";
 import { Theme } from "@radix-ui/themes";
 import "@radix-ui/themes/styles.css";
 import { Navbar } from "@/components/navbar/navbar";
+import { FavoritesProvider } from "@/contexts/faves-context";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,21 +22,26 @@ export const metadata: Metadata = {
 };
 
 const navItems = [
-      { title: "Cats", href: "/" },
-      { title: "Breeds", href: "/breeds" },
-      { title: "Faves", href: "/favorites" },
-    ]
-export default function RootLayout({
+  { title: "Cats", href: "/" },
+  { title: "Breeds", href: "/breeds" },
+  { title: "Faves", href: "/favorites" },
+];
+export default async function RootLayout({
   children,
+  modal,
 }: Readonly<{
   children: React.ReactNode;
+  modal: React.ReactNode;
 }>) {
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <Theme>
-          <Navbar items={navItems} />
-          {children}
+          <FavoritesProvider>
+            {modal}
+            <Navbar items={navItems} />
+            {children}
+          </FavoritesProvider>
         </Theme>
       </body>
     </html>
