@@ -9,7 +9,6 @@
 }
 
 .container {
-  min-height: 100vh;
   width: 100%;
 }
 
@@ -20,21 +19,12 @@
   border: 0;
   width: auto;
   overflow: visible;
-
   background: transparent;
-
-  /* inherit font & color from ancestor */
   color: inherit;
   font: inherit;
-
-  /* Normalize `line-height`. Cannot be changed from `normal` in Firefox 4+. */
   line-height: normal;
-
-  /* Corrects font smoothing for webkit */
   -webkit-font-smoothing: inherit;
   -moz-osx-font-smoothing: inherit;
-
-  /* Corrects inability to style clickable `input` types in iOS */
   -webkit-appearance: none;
 
   display: flex;
@@ -59,4 +49,12 @@
   border-radius: var(--border-radius);
   display: block;
   height: auto;
+}
+
+.faveButton {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  z-index: 1000;
+  cursor: pointer;
 }

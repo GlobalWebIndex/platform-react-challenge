@@ -2,10 +2,9 @@ import Link from "next/link";
 import { Flex, Text } from "@radix-ui/themes";
 import styles from "./navbar.module.css";
 
-
 export interface NavItem {
-    title: string;
-    href: string;
+  title: string;
+  href: string;
 }
 
 export interface NavbarProps {
@@ -13,10 +12,7 @@ export interface NavbarProps {
 }
 
 export const Navbar = ({ items }: NavbarProps) => (
-  <nav
-    className={styles.navbar}
-    aria-label="Main navigation"
-  >
+  <nav className={styles.navbar} aria-label="Main navigation">
     <Flex align="center" gap="4" px="5" py="3">
       <Link href="/" passHref className={styles.homeItem}>
         <Flex align="center" gap="2">
@@ -27,11 +23,21 @@ export const Navbar = ({ items }: NavbarProps) => (
         </Flex>
       </Link>
       {items.map((item) => (
-        <Link key={item.title} href={item.href} passHref className={styles.navItem}>
-          <Text as="span" size="3" style={{ marginRight: 24, cursor: "pointer" }}>
+        <Link
+          key={item.title}
+          href={item.href}
+          passHref
+          className={styles.navItem}
+        >
+          <Text
+            as="span"
+            size="3"
+            style={{ marginRight: 24, cursor: "pointer" }}
+          >
             {item.title}
           </Text>
         </Link>
       ))}
     </Flex>
-  </nav>)
+  </nav>
+);

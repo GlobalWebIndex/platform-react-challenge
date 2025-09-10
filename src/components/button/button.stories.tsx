@@ -1,12 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
-import { fn } from 'storybook/test';
+import { fn } from "storybook/test";
 
-import { Button } from './button';
+import { Button } from "./button";
 
-// More on how to set up stories at: https://storybook.js.org/docs/writing-stories#default-export
 const meta = {
-  title: 'Components/Button',
+  title: "Components/Button",
   component: Button,
 
   args: { onClick: fn() },
@@ -15,31 +14,30 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-// More on writing stories with args: https://storybook.js.org/docs/writing-stories/args
 export const Soft: Story = {
   args: {
-    children: 'Button',
-    variant: 'soft',
+    children: "Button",
+    variant: "soft",
   },
 };
 
 export const Outline: Story = {
   args: {
-    children: 'Button',
-    variant: 'outline',
+    children: "Button",
+    variant: "outline",
   },
 };
 
 export const Large: Story = {
   args: {
     size: "4",
-    children: 'Button',
+    children: "Button",
   },
 };
 
 export const Small: Story = {
   args: {
-    size: '1',
-    children: 'Button',
+    size: "1",
+    children: "Button",
   },
 };

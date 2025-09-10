@@ -7,7 +7,17 @@ type ButtonProps = React.ComponentPropsWithoutRef<typeof RadixButton> & {
 
 export const Button: React.FC<ButtonProps> = ({ icon, children, ...props }) => (
   <RadixButton {...props}>
-    {icon && <span style={{ display: "inline-flex", alignItems: "center", marginRight: children ? 8 : 0 }}>{icon}</span>}
+    {icon && (
+      <span
+        style={{
+          display: "inline-flex",
+          alignItems: "center",
+          marginRight: children ? 8 : 0,
+        }}
+      >
+        {icon}
+      </span>
+    )}
     {children}
   </RadixButton>
-)
+);
