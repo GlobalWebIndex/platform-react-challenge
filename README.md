@@ -1,21 +1,53 @@
 # GlobalWebIndex Engineering Challenge
 
-## Exercise: CatLover
+## Cat Gallery
+Project deployment: https://cat-gallery-app.netlify.app
 
-Create a React application for cat lovers which is going to build upon thecatapi.com and will have 3 views.
-The **first** view displays a list of 10 random cat images and a button to load more. Clicking on any of those images opens a modal view with the image and the information about the cat’s breed if available. This would be a link to the second view below - the breed detail. The modal should also contain a form to mark the image as your favourite (a part of the third view as well). Make sure you can copy-paste the URL of the modal and send it to your friends - they should see the same image as you can see.
+Storybook deployment: https://cat-gallery-storybook.netlify.app
 
-The **second** view displays a list of cat breeds. Each breed opens a modal again with a list of cat images of that breed. Each of those images must be a link to the image detail from the previous point.
+Tech:
+- Next.js
+- Radix UI
+- Storybook
 
-The **third** view allows you do the following things:
+## Quick Start
 
-- Display your favourite cats
-- Remove an image from your favourites (use any UX option you like)
+1. Install dependencies:
 
-You can find the API documentation here: https://developers.thecatapi.com/
-We give you a lot of freedom in technologies and ways of doing things. We only insist on you using React.js. Get creative as much as you want, we WILL appreciate it. You will not be evaluated based on how well you follow these instructions, but based on how sensible your solution will be. In case you are not able to implement something you would normally implement for time reasons, make it clear with a comment.
+```
+npm install
+```
 
-## Submission
+2. Add an .env file in the root folder with the following content.
 
-Once you have built your app, share your code in the mean suits you best
-Good luck, potential colleague!
+```
+NEXT_PUBLIC_CAT_API_KEY="..."
+```
+
+__Check PR description for working API key.__
+
+3. Run the development server:
+
+```
+npm run dev
+```
+
+4. Run storybook to preview components:
+
+```
+npm run storybook
+```
+
+## Known issues/further improvements
+
+- __Better UX.__ I would have really not used the pattern of modal opening on top of another modal (happens at the `/breeds` page, when you open a breed info first, and click the cat image). But this was somehow defined in task description, so I kept it.
+
+- __Masonry layout.__ It looked like nice design idea at first, but I must admit the chosen library is often failing to place images nicely, probably needs some custom logic tweaks.
+
+- __Loading states.__ I have added some loading states, but they definitely could have been more user-friendly and polished.
+  
+- __No tests.__ I was initially planning to add some Jest/Playwright coverage, but didn't since I'm already way out of time.
+
+Thanks for your attention!
+
+Irina
