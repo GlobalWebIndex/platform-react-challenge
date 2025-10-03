@@ -1,0 +1,16 @@
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "types": [
+            "cypress",
+            "cypress-plugin-tab"
+        ],
+        "strict": true,
+        "strictNullChecks": true,
+        "isolatedModules": false
+    },
+    "include": [
+        "cypress/**/*.ts",
+        "cypress/**/*.tsx"
+    ]
+}
